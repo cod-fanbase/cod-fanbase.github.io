@@ -1,0 +1,17 @@
+콜옵 덕질 기지 — 깃허브에 올리는 법
+================================
+
+1. github.com 에서 새 계정 만들기 (이름이 곧 주소가 돼요: 이름.github.io)
+
+2. Claude한테 "새 계정 만들었어, 이름은 ○○○" 라고 말하기
+   → 이 컴퓨터에서 그 계정으로 로그인(gh auth login)만 직접 해 주면
+     저장소 만들기·올리기·Pages 켜기는 Claude가 해요.
+
+직접 하고 싶으면:
+   - 새 계정에서 저장소 이름을 "이름.github.io" 로 만들기 (Public)
+   - 이 폴더에서:
+       git remote add origin https://github.com/이름/이름.github.io.git
+       git push -u origin main
+   - 몇 분 뒤 https://이름.github.io 에서 열려요.
+
+고칠 때: cod-fansite 폴더(원본)를 고친 뒤 Claude한테 "웹판에도 반영해서 올려줘".
