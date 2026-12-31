@@ -52,6 +52,7 @@ background-position:0 0,calc(clamp(70px,10vw,104px) - 20px) 0,0 10px,0 0,0 0;bac
 /* 머리 */
 header{position:relative;min-height:236px;padding-right:220px}
 header .date{font-size:20px;color:var(--faint)}
+.theme{display:flex;align-items:center;gap:6px;margin-top:14px;font:17px var(--hand);color:var(--faint)}.theme button{font:inherit;color:var(--lead);background:var(--paper);border:2px solid var(--lead);border-radius:14px 10px 15px 9px;padding:2px 12px;cursor:pointer}.theme button[aria-pressed=true]{background:#f0d660;color:var(--lead)}:root.tiger .theme button[aria-pressed=true]{background:#f0913a;color:#fff}:root.tiger .room p b{background:linear-gradient(transparent 55%,rgba(240,145,58,.5) 55%,rgba(240,145,58,.5) 90%,transparent 90%)}
 header h1{font:clamp(46px,7vw,68px)/1.05 var(--hand);color:var(--pen);margin-top:4px}
 header .de{font:clamp(30px,4vw,40px)/1 var(--de);color:var(--pen);opacity:.8}
 header .lede{margin-top:14px;font-size:25px}
@@ -361,10 +362,11 @@ dialog .nav .btn{padding:4px 12px;font-size:19px}dialog .nav span{font-size:19px
     <span class="coffee" aria-hidden="true"></span>
     <header>
       <p class="date">2026. 12. 30. 흐림</p>
-      <h1 class="wob">쾨니히의 메모장</h1>
-      <p class="de">meine Notizen</p>
+      <h1 class="wob" data-ht="호랑이의 메모장">쾨니히의 메모장</h1>
+      <p class="de" data-ht="my notes">meine Notizen</p>
       <p class="lede">여기는 콜 오브 듀티를 사랑하는 사람들의 모임입니다.</p>
       <p class="shy"><s>내가 만든 거 자랑하는 곳</s> …그냥 모아 둔 거야. 천천히 봐 줘.</p>
+      <div class="theme" role="group" aria-label="테마 고르기"><span>테마</span><button type="button" data-th="konig" aria-pressed="true">쾨니히</button><button type="button" data-th="horangi" aria-pressed="false">호랑이</button></div>
       <button class="me kb" data-who="a" aria-label="메모 쓰는 쾨니히, 누르면 말해요"><span class="say"></span><svg class="dood" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#d34"/></svg></button>
     </header>
 
@@ -408,14 +410,14 @@ dialog .nav .btn{padding:4px 12px;font-size:19px}dialog .nav span{font-size:19px
         <div class="h2"><h2 class="wob">낙서</h2><span>심심할 때 그린 나. 누르면 한마디 하고 움직여</span></div>
         <div class="dgrid" id="dgrid"></div>
         <div class="ctl">
-          <a class="btn r" href="files/Konig-doodle-emoji.zip" download="Konig-doodle-emoji.zip" style="text-decoration:none;display:inline-flex;align-items:center">디코 이모지 받기</a>
-          <span class="small">낙서 41장 · 디스코드 이모지 128px · 스티커 320px · 텔레그램 512px · 5MB</span>
+          <a class="btn r" href="files/Konig-doodle-emoji.zip" download="Konig-doodle-emoji.zip" data-hf="files/Horangi-doodle-emoji.zip" data-hn="Horangi-doodle-emoji.zip" style="text-decoration:none;display:inline-flex;align-items:center">디코 이모지 받기</a>
+          <span class="small" data-ht="낙서 41장 · 디스코드 이모지 128px · 스티커 320px · 텔레그램 512px · 9MB">낙서 41장 · 디스코드 이모지 128px · 스티커 320px · 텔레그램 512px · 5MB</span>
         </div>
       </article>
 
       <article class="room" data-room="move">
         <div class="h2"><h2 class="wob">움직이는 나</h2><span>…가만히 있기 힘들었어</span></div>
-        <div class="ctl" style="margin:-6px 0 22px"><a class="btn r" href="files/Konig-moving-gif.zip" download="Konig-moving-gif.zip" style="text-decoration:none;display:inline-flex;align-items:center">움짤로 데려가기</a><span class="small">아래 마흔한 개 전부 · 배경 있는 것 + 배경 없는 것 · 26MB</span></div>
+        <div class="ctl" style="margin:-6px 0 22px"><a class="btn r" href="files/Konig-moving-gif.zip" download="Konig-moving-gif.zip" data-hf="files/Horangi-moving-gif.zip" data-hn="Horangi-moving-gif.zip" style="text-decoration:none;display:inline-flex;align-items:center">움짤로 데려가기</a><span class="small" data-ht="아래 마흔한 개 전부 · 배경 있는 것 + 배경 없는 것 · 29MB">아래 마흔한 개 전부 · 배경 있는 것 + 배경 없는 것 · 26MB</span></div>
         <div class="road slip w" aria-label="걸어가고 뛰어가는 낙서 쾨니히">
           <span class="wk w1"><svg class="dood bob" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#d1"/></svg></span>
           <span class="wk w2"><svg class="dood bob fast" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#d27"/></svg></span>
@@ -568,12 +570,12 @@ Ich vermisse dich.</textarea>
           <ul>
             <li><span>기간은 직접 정해: 시작 날짜랑 4·6·8·10·12주</span></li>
             <li><span>오늘: 꼭 할 일 하나, 할 일 목록, 기분 도장, 집중 타이머, 메모</span></li>
-            <li><span>이번 주: 주마다 내 쪽지랑 독일어 한 줄, 습관 도장판</span></li>
+            <li><span data-ht="이번 주: 주마다 내 쪽지랑 영어 한 줄, 습관 도장판">이번 주: 주마다 내 쪽지랑 독일어 한 줄, 습관 도장판</span></li>
             <li><span>한 달: 달력에 기분 도장이랑 한 줄 일기</span></li>
             <li><span>목표: 단계별로 체크하면서 채우기</span></li>
           </ul>
           <p class="small">고치는 즉시 저장돼. 폰이랑 컴퓨터에서 기록이 같이 이어지고, 바탕화면에 띄워 둘 수도 있어.</p>
-          <div class="ctl"><a class="btn r" href="https://claude.ai/artifact/JiYJFLn9z8Xg7aKb8bgvSt" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">계획표 열기</a></div>
+          <div class="ctl"><a class="btn r" data-hh="https://claude.ai/artifact/LAFNgB4RJ9WApbghPb42TK" href="https://claude.ai/artifact/JiYJFLn9z8Xg7aKb8bgvSt" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">계획표 열기</a></div>
         </section>
       </article>
 
@@ -673,6 +675,27 @@ let knock=0;
 $('lockBtn').addEventListener('click',()=>{knock++;if(knock<3){$('lockBtn').textContent='?'.repeat(knock+1);return}const c=$('lockCard');c.className='slip w pal';c.style.setProperty('--tear',tear());c.innerHTML=pal('barrage','Barrage','???','베이지 헬멧, 선글라스, 검은 발라클라바. 팬들이 붙여 준 이름. 늘 한 박자 먼저 와 있다.','…말했다. 비밀이야')});
 
 document.querySelectorAll('.slip,.btn').forEach(e=>e.style.setProperty('--tear',tear()));
+
+/* 테마: 쾨니히 ↔ 호랑이 (낙서 그림·받을 파일·글 바꿈) */
+(()=>{const K='codfan-theme';let orig=null,hsym=null;
+  const kids=()=>[...document.querySelectorAll('symbol#hd'+[...Array(41)].map((_,i)=>',symbol#d'+(i+1)).join(''))];
+  async function set(t){
+    if(t==='horangi'&&!hsym){try{const txt=await (await fetch('img/horangi-sym.svg')).text();hsym=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg"><defs>'+txt+'</defs></svg>','image/svg+xml').querySelector('defs')}catch(e){return}}
+    const cur=kids();if(!cur.length)return;const host=cur[0].parentNode;
+    if(!orig)orig=cur.map(n=>n.cloneNode(true));
+    const src=t==='horangi'?[...hsym.children]:orig;
+    cur.forEach(n=>n.remove());
+    src.forEach(n=>{if(n.id&&document.getElementById(n.id))return;host.appendChild(document.importNode(n,true))});
+    document.documentElement.classList.toggle('tiger',t==='horangi');
+    document.querySelectorAll('[data-ht]').forEach(e=>{if(e.dataset.kt==null)e.dataset.kt=e.textContent;e.textContent=t==='horangi'?e.dataset.ht:e.dataset.kt});
+    document.querySelectorAll('[data-hf]').forEach(e=>{const A=e.tagName==='A';if(e.dataset.kf==null){e.dataset.kf=A?e.getAttribute('href'):e.dataset.f;e.dataset.kn=A?e.getAttribute('download'):e.dataset.n}
+      const f=t==='horangi'?e.dataset.hf:e.dataset.kf,n=t==='horangi'?e.dataset.hn:e.dataset.kn;if(A){e.setAttribute('href',f);e.setAttribute('download',n)}else{e.dataset.f=f;e.dataset.n=n}});
+    document.querySelectorAll('[data-hh]').forEach(e=>{if(e.dataset.kh==null)e.dataset.kh=e.getAttribute('href');e.setAttribute('href',t==='horangi'?e.dataset.hh:e.dataset.kh)});
+    document.querySelectorAll('.theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));
+    try{localStorage.setItem(K,t)}catch(e){}}
+  document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.th)));
+  let saved='konig';try{saved=localStorage.getItem(K)||'konig'}catch(e){}
+  if(saved==='horangi')set('horangi');})();
 
 /* 방명록: 구글 설문지로 받고, 공개된 시트(CSV)로 보여 줌 */
 const GB={form:'https://docs.google.com/forms/d/e/1FAIpQLSfI8eZDwtVIk2Pnw4Wn9n--dCqAuSJkaJ7TE_G6yCG7Zrsp_g/formResponse',name:'entry.15673581',msg:'entry.439902762',csv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQf2RzPEut6_2wNrKXDixaZ5ojrBQUc5beeyY9hlpb-GXL96Sn8QddOD6cGx_ujdTyYlPYidPqml6ca/pub?gid=1012344560&single=true&output=csv'};   // form=…/formResponse, name·msg=entry.숫자, csv=시트 웹 게시 CSV 주소
