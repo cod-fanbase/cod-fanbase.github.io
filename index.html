@@ -52,7 +52,7 @@ background-position:0 0,calc(clamp(70px,10vw,104px) - 20px) 0,0 10px,0 0,0 0;bac
 /* 머리 */
 header{position:relative;min-height:236px;padding-right:220px}
 header .date{font-size:20px;color:var(--faint)}
-.theme{display:flex;align-items:center;gap:6px;margin-top:14px;font:17px var(--hand);color:var(--faint)}.theme button{font:inherit;color:var(--lead);background:var(--paper);border:2px solid var(--lead);border-radius:14px 10px 15px 9px;padding:2px 12px;cursor:pointer}.theme button[aria-pressed=true]{background:#f0d660;color:var(--lead)}:root.tiger .theme button[aria-pressed=true]{background:#f0913a;color:#fff}:root.tiger .room p b{background:linear-gradient(transparent 55%,rgba(240,145,58,.5) 55%,rgba(240,145,58,.5) 90%,transparent 90%)}
+.theme{display:flex;align-items:center;gap:10px;margin-top:14px;font:20px var(--hand);color:var(--faint)}.theme .btn{min-height:36px;padding:2px 16px;font-size:21px;color:var(--faint);background:#f8f1dc;cursor:pointer}.theme .btn[aria-pressed=true]{background:#f0d660;color:var(--pen)}:root.tiger .theme .btn[aria-pressed=true]{background:#f3a35a;color:var(--pen)}:root.tiger .room p b{background:linear-gradient(transparent 55%,rgba(240,145,58,.5) 55%,rgba(240,145,58,.5) 90%,transparent 90%)}
 header h1{font:clamp(46px,7vw,68px)/1.05 var(--hand);color:var(--pen);margin-top:4px}
 header .de{font:clamp(30px,4vw,40px)/1 var(--de);color:var(--pen);opacity:.8}
 header .lede{margin-top:14px;font-size:25px}
@@ -211,6 +211,7 @@ input[type=range]{accent-color:var(--margin);width:150px;height:44px}
 .tank img{max-height:230px;margin:auto}
 .shk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center;margin-bottom:34px}
 .shk+.shk{margin-top:70px;padding-top:56px;border-top:2.5px dashed #b9ae94}
+.shk.hs{display:none}:root.tiger .shk.hs{display:grid}:root:not(.tiger) .hs+.shk{margin-top:0;padding-top:0;border-top:0}
 .shk h3{font-size:30px;color:var(--pen);margin-bottom:6px}
 .game{padding:20px 24px 16px;max-width:760px}
 .gbf{max-width:760px;padding:18px 22px 14px}
@@ -368,7 +369,7 @@ dialog .nav .btn{padding:4px 12px;font-size:19px}dialog .nav span{font-size:19px
       <p class="de" data-ht="my notes">meine Notizen</p>
       <p class="lede">여기는 콜 오브 듀티를 사랑하는 사람들의 모임입니다.</p>
       <p class="shy" data-hth="&lt;s&gt;그냥 모아 둔 곳&lt;/s&gt; 내가 만든 거 자랑하는 곳! 하하, 실컷 봐"><s>내가 만든 거 자랑하는 곳</s> …그냥 모아 둔 거야. 천천히 봐 줘.</p>
-      <div class="theme" role="group" aria-label="테마 고르기"><span>테마</span><button type="button" data-th="konig" aria-pressed="true">쾨니히</button><button type="button" data-th="horangi" aria-pressed="false">호랑이</button></div>
+      <div class="theme" role="group" aria-label="테마 고르기"><span>테마</span><button class="btn" type="button" data-th="konig" aria-pressed="true">쾨니히</button><button class="btn" type="button" data-th="horangi" aria-pressed="false">호랑이</button></div>
       <button class="me kb" data-who="a" aria-label="메모 쓰는 쾨니히, 누르면 말해요" data-hal="배당 계산하는 호랑이, 누르면 말해요"><span class="say"></span><svg class="dood" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#d34"/></svg></button>
     </header>
 
@@ -494,7 +495,28 @@ Ich vermisse dich.</textarea>
       </article>
 
       <article class="room" data-room="shimeji">
-        <div class="h2"><h2 class="wob">시메지</h2><span data-ht="바탕화면을 돌아다니는 쾨니히네 친구 · 2종, 그림 69장">바탕화면을 돌아다니는 친구 · 2종, 그림 69장</span></div>
+        <div class="h2"><h2 class="wob">시메지</h2><span data-ht="바탕화면을 돌아다니는 친구들 · 3종, 그림 119장">바탕화면을 돌아다니는 친구 · 2종, 그림 69장</span></div>
+        <section class="shk hs">
+          <div>
+            <h3 class="wob">호랑이 <span class="small">그림 46장 + 효과 4장</span></h3>
+            <p>낙서장의 나. 쾨니히보다 쪼끄매. 종이인형처럼 뚱땅뚱땅 걷다가, 화면 끝에 가면 진짜 호랑이로 변해서 벽이랑 천장을 기어다녀. 하하!</p>
+            <p style="margin-top:6px">꾸욱 누르면 꾸깃꾸깃, 세게 당기면 찌익 찢어져서 울어. …테이프로 붙이면 다 나아. 살살 문지르면 녹아서 손에 기대.</p>
+            <p style="margin-top:6px">찌글니히나 무너니히랑 같이 켜 두면 다가가서, 만나면 하트 띄우며 폴짝폴짝해.</p>
+            <p style="margin-top:6px">우클릭하면 <b>칩</b>, <b>주사위</b>, <b>치킨</b>을 줄 수 있어. 비 오는 날엔 돈비 맞아.</p>
+            <div class="ctl">
+              <a class="btn r" href="files/Horangi-doodle-shimeji.zip" download="Horangi-doodle-shimeji.zip" style="text-decoration:none;display:inline-flex;align-items:center">호랑이 데려가기</a>
+              <span class="small">윈도우용 · 30MB · 압축 풀고 호랑이.exe 실행</span>
+            </div>
+          </div>
+          <div class="gifs">
+            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,cute,stand,cute2" data-ms="300" src="img/shimeji_h/stand.webp" alt="뚱땅뚱땅 걷는 호랑이"><figcaption>뚱땅뚱땅</figcaption></figure>
+            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="pose_chip,pose_chip2" data-ms="700" src="img/shimeji_h/pose_chip.webp" alt="칩을 받은 호랑이"><figcaption>칩 주면</figcaption></figure>
+            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="pose_dice,pose_dice2" data-ms="700" src="img/shimeji_h/pose_dice.webp" alt="주사위를 받은 호랑이"><figcaption>주사위 주면</figcaption></figure>
+            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,crumple1,crumple2,crumple2,crumple1" data-ms="380" src="img/shimeji_h/stand.webp" alt="꾸욱 눌러서 구겨진 호랑이"><figcaption>꾸욱 누르면 구깃구깃</figcaption></figure>
+            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,torn1,torn1,torn2,torn2,stand" data-ms="650" src="img/shimeji_h/stand.webp" alt="찢어졌다가 테이프로 붙인 호랑이"><figcaption>찢어지면 테이프</figcaption></figure>
+            <figure class="slip w gif"><img src="img/shimeji_h/bed.webp" alt="이불 덮고 자는 호랑이"><figcaption>재우기 하면 이불</figcaption></figure>
+          </div>
+        </section>
         <section class="shk">
           <div>
             <h3 class="wob">찌글니히 <span class="small">그림 48장 + 효과 4장</span></h3>
