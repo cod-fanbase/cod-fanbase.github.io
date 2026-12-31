@@ -210,6 +210,18 @@ input[type=range]{accent-color:var(--margin);width:150px;height:44px}
 .shk+.shk{margin-top:70px;padding-top:56px;border-top:2.5px dashed #b9ae94}
 .shk h3{font-size:30px;color:var(--pen);margin-bottom:6px}
 .game{padding:20px 24px 16px;max-width:760px}
+.gbf{max-width:760px;padding:18px 22px 14px}
+.gbl{display:flex;align-items:baseline;gap:12px;margin-top:10px;font-size:22px;color:var(--faint)}
+.gbl input,.gbl textarea{flex:1;min-width:0;font:22px/34px var(--hand);color:var(--pen);background:rgba(255,255,255,.35);border:0;border-bottom:2px dashed #b9ae94;padding:2px 6px}
+.gbl input{min-height:44px}.gbl textarea{resize:vertical}
+.gbl input:focus,.gbl textarea:focus{outline:2px solid var(--margin);outline-offset:2px}
+.gbl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:30px}
+.gbn{background:#fbf8ef;padding:16px 18px 12px;box-shadow:1px 3px 6px rgba(60,40,20,.28);clip-path:var(--tear);transform:rotate(var(--r,0deg))}
+.gbn:nth-child(3n+2){background:#f6e6e3}.gbn:nth-child(3n){background:#e9efd9}
+.gbn p{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--lead)}
+.gbn .who{margin-top:8px;text-align:right;color:var(--pen)}.gbn .who small{color:var(--faint);margin-left:8px}
+.gbn.new{outline:2px dashed var(--margin);outline-offset:-6px}
+
 .game ul{margin:10px 0 12px;padding-left:22px}
 .game li{margin:2px 0}
 .gifs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -521,6 +533,18 @@ Ich vermisse dich.</textarea>
         <div class="h2" style="margin-top:34px"><h2 class="wob">등장인물</h2><span>141, KorTac, Ghosts, 그리고 한 명 더</span></div>
         <div class="ros" id="ros"></div>
       </article>
+      <article class="room" data-room="guest">
+        <div class="h2"><h2 class="wob">방명록</h2><span>왔다 간 사람들이 붙이고 간 쪽지</span></div>
+        <form class="slip y gbf" id="gbForm" autocomplete="off">
+          <p>…와 줘서 고마워. 한마디 남겨 주면 메모장에 꼭 붙여 둘게.</p>
+          <label class="gbl">이름 <input id="gbName" maxlength="20" required placeholder="닉네임"></label>
+          <label class="gbl gbm">한마디 <textarea id="gbMsg" maxlength="200" required rows="3" placeholder="쾨니히한테 하고 싶은 말"></textarea></label>
+          <div class="ctl" style="margin-top:8px"><button class="btn r" id="gbBtn" type="submit">쪽지 붙이기</button><span class="small" id="gbSay"></span></div>
+        </form>
+        <p class="small" id="gbOff" hidden>방명록은 <a href="https://cod-fanbase.github.io/#guest" target="_blank" rel="noopener">진짜 사이트</a>에서 쓸 수 있어.</p>
+        <div class="gbl2" id="gbList" aria-live="polite"></div>
+      </article>
+
       <article class="room" data-room="plan">
         <div class="h2"><h2 class="wob">찌글니히와 알찬 생활</h2><span>나랑 같이 쓰는 계획표</span></div>
         <section class="slip y game">
@@ -568,7 +592,7 @@ const tear=()=>{const p=[];let n=14;for(let i=0;i<=n;i++)p.push(`${(i/n*100).toF
 const minis=['d2','d27','d36','d8','d25','d30','d11','d12','d4'];
 document.querySelectorAll('.h2').forEach((h,i)=>h.insertAdjacentHTML('beforeend',`<svg class="mini dood" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#${minis[i%minis.length]}"/></svg>`));
 
-const rooms=[['home','처음'],['doodle','낙서'],['move','움직이는'],['gallery','사진'],['font','글씨'],['shimeji','시메지'],['cast','게임'],['plan','계획표']];
+const rooms=[['home','처음'],['doodle','낙서'],['move','움직이는'],['gallery','사진'],['font','글씨'],['shimeji','시메지'],['cast','게임'],['plan','계획표'],['guest','방명록']];
 $('tabs').insertAdjacentHTML('beforeend',rooms.map(([id,k])=>`<a class="tab" href="#${id}" data-r="${id}"><svg class="dood" aria-hidden="true"><use href="#circ"/></svg>${k}</a>`).join(''));
 let first=true;
 const route=()=>{let h=location.hash.slice(1);const r=rooms.some(x=>x[0]===h)?h:'home';
@@ -578,7 +602,7 @@ const route=()=>{let h=location.hash.slice(1);const r=rooms.some(x=>x[0]===h)?h:
 addEventListener('hashchange',route);route();
 
 /* 목록 */
-const idx=[['#doodle','낙서','몰래 그린 나. 마흔한 장… 보지 마'],['#move','움직이는 나','걷고, 뛰고, 졸고, 흔들흔들'],['#gallery','사진','다섯 묶음, 열아홉 장. 고양이, 숲, 편지…'],['#font','내 글씨','글꼴 두 개. 받아 가도 돼'],['#shimeji','시메지','바탕화면 친구 2종. 찌글니히랑 무너니히'],['#cast','게임','콜옵 미연시랑 등장인물 열한 명'],['#plan','찌글니히와 알찬 생활','나랑 같이 쓰는 계획표. …같이 해 줄래?']];
+const idx=[['#doodle','낙서','몰래 그린 나. 마흔한 장… 보지 마'],['#move','움직이는 나','걷고, 뛰고, 졸고, 흔들흔들'],['#gallery','사진','다섯 묶음, 열아홉 장. 고양이, 숲, 편지…'],['#font','내 글씨','글꼴 두 개. 받아 가도 돼'],['#shimeji','시메지','바탕화면 친구 2종. 찌글니히랑 무너니히'],['#cast','게임','콜옵 미연시랑 등장인물 열한 명'],['#plan','찌글니히와 알찬 생활','나랑 같이 쓰는 계획표. …같이 해 줄래?'],['#guest','방명록','쪽지 한 장 붙이고 가 줘']];
 $('index').innerHTML=idx.map(([h,t,d])=>`<li><a href="${h}"><svg class="cb dood" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 6Q13 3 23 5Q25 14 23 23Q13 25 5 23Q2 14 4 6Z" fill="none" stroke="#3a3530" stroke-width="2.4" stroke-linejoin="round"/><path class="ck" d="M6 14L12 21L27 1" fill="none" stroke="#c0392b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>${t}</b><small>${d}</small></span></a></li>`).join('');
 
 try{const n=(+localStorage.getItem('konig-visits')||0)+1;localStorage.setItem('konig-visits',n);$('visit').textContent=`이 브라우저로 펼쳐 본 횟수 ${n}번… 고마워`}catch(e){}
@@ -633,6 +657,31 @@ let knock=0;
 $('lockBtn').addEventListener('click',()=>{knock++;if(knock<3){$('lockBtn').textContent='?'.repeat(knock+1);return}const c=$('lockCard');c.className='slip w pal';c.style.setProperty('--tear',tear());c.innerHTML=pal('barrage','Barrage','???','베이지 헬멧, 선글라스, 검은 발라클라바. 팬들이 붙여 준 이름. 늘 한 박자 먼저 와 있다.','…말했다. 비밀이야')});
 
 document.querySelectorAll('.slip,.btn').forEach(e=>e.style.setProperty('--tear',tear()));
+
+/* 방명록: 구글 설문지로 받고, 공개된 시트(CSV)로 보여 줌 */
+const GB={form:'https://docs.google.com/forms/d/e/1FAIpQLSfI8eZDwtVIk2Pnw4Wn9n--dCqAuSJkaJ7TE_G6yCG7Zrsp_g/formResponse',name:'entry.15673581',msg:'entry.439902762',csv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQf2RzPEut6_2wNrKXDixaZ5ojrBQUc5beeyY9hlpb-GXL96Sn8QddOD6cGx_ujdTyYlPYidPqml6ca/pub?gid=1012344560&single=true&output=csv'};   // form=…/formResponse, name·msg=entry.숫자, csv=시트 웹 게시 CSV 주소
+(()=>{const f=$('gbForm'),list=$('gbList'),say=$('gbSay');
+  const ok=GB.form&&GB.csv&&/github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
+  if(!ok){f.hidden=true;$('gbOff').hidden=false;if(!GB.form)$('gbOff').textContent='방명록은 곧 열려. …조금만 기다려 줘.'}
+  const card=(n,m,d,isNew)=>{const c=document.createElement('div');c.className='gbn'+(isNew?' new':'');c.style.setProperty('--r',(Math.random()*3-1.5).toFixed(1)+'deg');
+    const p=document.createElement('p');p.textContent=m;const w=document.createElement('div');w.className='who';w.textContent='— '+n;
+    if(d){const sm=document.createElement('small');sm.textContent=d;w.appendChild(sm)}c.append(p,w);return c};
+  const csv=t=>{const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=ch}
+    else if(ch=='"')q=true;else if(ch==','){r.push(v);v=''}else if(ch=='\n'){r.push(v);rows.push(r);r=[];v=''}else if(ch!='\r')v+=ch}
+    if(v||r.length){r.push(v);rows.push(r)}return rows};
+  const day=s=>{const m=s.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?`${+m[2]}.${+m[3]}`:''};
+  function load(){if(!GB.csv)return;fetch(GB.csv+(GB.csv.includes('?')?'&':'?')+'t='+Date.now()).then(r=>r.text()).then(t=>{
+    const all=csv(t),h=all[0]||[],ni=Math.max(0,h.findIndex(x=>/닉네임|이름/.test(x))),mi=h.findIndex(x=>/메시지|소감|한마디/.test(x));if(mi<0)return;
+    const rows=all.slice(1).filter(r=>(r[ni]||'').trim()&&(r[mi]||'').trim()).reverse();
+    list.replaceChildren(...rows.slice(0,120).map(r=>card(r[ni].trim().slice(0,20),r[mi].trim().slice(0,200),day(r[0]))));
+    if(!rows.length)list.replaceChildren(card('쾨니히','…아직 아무도 없어. 첫 번째로 붙여 줄래?',''))}).catch(()=>{})}
+  if(ok)load();
+  f.addEventListener('submit',e=>{e.preventDefault();const n=$('gbName').value.trim(),m=$('gbMsg').value.trim();if(!n||!m)return;
+    const b=$('gbBtn');b.disabled=true;say.textContent='붙이는 중…';
+    const fd=new URLSearchParams();fd.append(GB.name,n);fd.append(GB.msg,m);
+    fetch(GB.form,{method:'POST',mode:'no-cors',body:fd}).then(()=>{list.prepend(card(n,m,'방금',true));$('gbMsg').value='';say.textContent='붙였어! 다른 사람한텐 몇 분 뒤에 보여.'})
+      .catch(()=>{say.textContent='…안 붙었어. 잠깐 뒤에 다시 해 줄래?'}).finally(()=>{b.disabled=false})})})();
 
 /* 걸어 다니는 문어 */
 const w=$('walker'),wi=$('wimg');const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
