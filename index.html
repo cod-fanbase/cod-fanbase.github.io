@@ -106,6 +106,10 @@ nav.tabs b{color:var(--faint);font-weight:400;margin-right:4px}
 .pod p{text-align:center;font-size:20px;margin-top:4px}
 
 /* 낙서 */
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-2px 0 22px;font:20px var(--hand);color:var(--faint)}
+.pick .btn{display:inline-flex;align-items:center;gap:2px;min-height:54px;padding:2px 16px 2px 6px;font-size:22px;color:var(--faint);background:#f8f1dc;cursor:pointer}
+.pick .btn svg{width:50px;height:38px;overflow:visible}
+.pick .btn[aria-pressed=true]{background:#f0d660;color:var(--pen)}.pick .btn[data-ch=horangi][aria-pressed=true]{background:#f3a35a}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px 6px}
 .dd{position:relative;border:0;background:none;padding:0;min-height:44px}
 .dd svg{width:100%;height:auto;display:block;transition:transform .15s}
@@ -211,7 +215,7 @@ input[type=range]{accent-color:var(--margin);width:150px;height:44px}
 .tank img{max-height:230px;margin:auto}
 .shk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center;margin-bottom:34px}
 .shk+.shk{margin-top:70px;padding-top:56px;border-top:2.5px dashed #b9ae94}
-.shk.hs{display:none}:root.tiger .shk.hs{display:grid}:root:not(.tiger) .hs+.shk{margin-top:0;padding-top:0;border-top:0}
+.new{display:inline-block;font:18px/1.4 var(--hand);color:#fff;background:#e8746c;padding:0 8px;border-radius:9px 6px 10px 5px;transform:rotate(-6deg);vertical-align:middle}.tab .tabnew{position:absolute;right:-16px;top:-6px;font-size:13px;padding:0 5px;line-height:18px}
 .shk h3{font-size:30px;color:var(--pen);margin-bottom:6px}
 .game{padding:20px 24px 16px;max-width:760px}
 .gbf{max-width:760px;padding:18px 22px 14px}
@@ -409,8 +413,9 @@ dialog .nav .btn{padding:4px 12px;font-size:19px}dialog .nav span{font-size:19px
         </div>
       </article>
 
-      <article class="room" data-room="doodle">
+      <article class="room" data-room="doodle" data-pick>
         <div class="h2"><h2 class="wob">낙서</h2><span data-ht="심심해서 그린 나! 누르면 한마디 하고 들썩들썩해">심심할 때 그린 나. 누르면 한마디 하고 움직여</span></div>
+        <div class="pick" role="group" aria-label="누구 그림 볼까"><span data-ht="누구 거 볼래?">누구 거 볼래?</span><button class="btn" type="button" data-ch="konig" aria-pressed="true"><svg viewBox="-20 -14 200 150" aria-hidden="true"><use href="#k-d1"/></svg>쾨니히</button><button class="btn" type="button" data-ch="horangi" aria-pressed="false"><svg viewBox="-20 -14 200 150" aria-hidden="true"><use href="#t-d1"/></svg>호랑이</button></div>
         <div class="dgrid" id="dgrid"></div>
         <div class="ctl">
           <a class="btn r" href="files/Konig-doodle-emoji.zip" download="Konig-doodle-emoji.zip" data-hf="files/Horangi-doodle-emoji.zip" data-hn="Horangi-doodle-emoji.zip" style="text-decoration:none;display:inline-flex;align-items:center">디코 이모지 받기</a>
@@ -418,8 +423,9 @@ dialog .nav .btn{padding:4px 12px;font-size:19px}dialog .nav span{font-size:19px
         </div>
       </article>
 
-      <article class="room" data-room="move">
+      <article class="room" data-room="move" data-pick>
         <div class="h2"><h2 class="wob">움직이는 나</h2><span data-ht="가만히 있으면 손이 근질근질해서!">…가만히 있기 힘들었어</span></div>
+        <div class="pick" role="group" aria-label="누구 그림 볼까"><span data-ht="누구 거 볼래?">누구 거 볼래?</span><button class="btn" type="button" data-ch="konig" aria-pressed="true"><svg viewBox="-20 -14 200 150" aria-hidden="true"><use href="#k-d1"/></svg>쾨니히</button><button class="btn" type="button" data-ch="horangi" aria-pressed="false"><svg viewBox="-20 -14 200 150" aria-hidden="true"><use href="#t-d1"/></svg>호랑이</button></div>
         <div class="ctl" style="margin:-6px 0 22px"><a class="btn r" href="files/Konig-moving-gif.zip" download="Konig-moving-gif.zip" data-hf="files/Horangi-moving-gif.zip" data-hn="Horangi-moving-gif.zip" style="text-decoration:none;display:inline-flex;align-items:center">움짤로 데려가기</a><span class="small" data-ht="아래 마흔한 개 전부 · 배경 있는 것 + 배경 없는 것 · 21MB">아래 마흔한 개 전부 · 배경 있는 것 + 배경 없는 것 · 26MB</span></div>
         <div class="road slip w" aria-label="걸어가고 뛰어가는 낙서 쾨니히" data-hal="걸어가고 뛰어가는 낙서 호랑이">
           <span class="wk w1"><svg class="dood bob" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#d1"/></svg></span>
@@ -495,25 +501,25 @@ Ich vermisse dich.</textarea>
       </article>
 
       <article class="room" data-room="shimeji">
-        <div class="h2"><h2 class="wob">시메지</h2><span data-ht="바탕화면을 돌아다니는 친구들 · 3종, 그림 119장">바탕화면을 돌아다니는 친구 · 2종, 그림 69장</span></div>
+        <div class="h2"><h2 class="wob">시메지</h2><span data-ht="바탕화면을 돌아다니는 친구들 · 3종, 그림 119장">바탕화면을 돌아다니는 친구 · 3종, 그림 119장</span></div>
         <section class="shk hs">
           <div>
-            <h3 class="wob">호랑이 <span class="small">그림 46장 + 효과 4장</span></h3>
-            <p>낙서장의 나. 쾨니히보다 쪼끄매. 종이인형처럼 뚱땅뚱땅 걷다가, 화면 끝에 가면 진짜 호랑이로 변해서 벽이랑 천장을 기어다녀. 하하!</p>
-            <p style="margin-top:6px">꾸욱 누르면 꾸깃꾸깃, 세게 당기면 찌익 찢어져서 울어. …테이프로 붙이면 다 나아. 살살 문지르면 녹아서 손에 기대.</p>
+            <h3 class="wob">찌글호랭 <span class="new">새로 왔어!</span> <span class="small">그림 46장 + 효과 4장</span></h3>
+            <p data-ht="낙서장의 나! 쾨니히보다 쪼끄매. 쉬지 않고 뚱땅뚱땅 뛰어다니다가, 화면 끝에 가면 진짜 호랑이로 변해서 벽이랑 천장을 기어다녀. 하하!">…호랑이도 왔어. 나보다 쪼끄맣고, 가만히를 못 있어. 뚱땅뚱땅 뛰어다니다가, 화면 끝에 가면 진짜 호랑이로 변해서 벽이랑 천장을 기어다녀.</p>
+            <p style="margin-top:6px">꾸욱 누르면 꾸깃꾸깃. 세게 당겨서 찌익 찢어지면… 안 울고 버럭 화내. 테이프로 붙이면 다 나아. 살살 문지르면 녹아서 손에 기대.</p>
             <p style="margin-top:6px">찌글니히나 무너니히랑 같이 켜 두면 다가가서, 만나면 하트 띄우며 폴짝폴짝해.</p>
             <p style="margin-top:6px">우클릭하면 <b>칩</b>, <b>주사위</b>, <b>치킨</b>을 줄 수 있어. 비 오는 날엔 돈비 맞아.</p>
             <div class="ctl">
-              <a class="btn r" href="files/Horangi-doodle-shimeji.zip" download="Horangi-doodle-shimeji.zip" style="text-decoration:none;display:inline-flex;align-items:center">호랑이 데려가기</a>
-              <span class="small">윈도우용 · 30MB · 압축 풀고 호랑이.exe 실행</span>
+              <a class="btn r" href="files/Horangi-doodle-shimeji.zip" download="Horangi-doodle-shimeji.zip" style="text-decoration:none;display:inline-flex;align-items:center">찌글호랭 데려가기</a>
+              <span class="small">윈도우용 · 30MB · 압축 풀고 찌글호랭.exe 실행</span>
             </div>
           </div>
           <div class="gifs">
-            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,cute,stand,cute2" data-ms="300" src="img/shimeji_h/stand.webp" alt="뚱땅뚱땅 걷는 호랑이"><figcaption>뚱땅뚱땅</figcaption></figure>
+            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,cute,stand,cute2" data-ms="200" src="img/shimeji_h/stand.webp" alt="뚱땅뚱땅 뛰는 찌글호랭"><figcaption>뚱땅뚱땅</figcaption></figure>
             <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="pose_chip,pose_chip2" data-ms="700" src="img/shimeji_h/pose_chip.webp" alt="칩을 받은 호랑이"><figcaption>칩 주면</figcaption></figure>
             <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="pose_dice,pose_dice2" data-ms="700" src="img/shimeji_h/pose_dice.webp" alt="주사위를 받은 호랑이"><figcaption>주사위 주면</figcaption></figure>
             <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,crumple1,crumple2,crumple2,crumple1" data-ms="380" src="img/shimeji_h/stand.webp" alt="꾸욱 눌러서 구겨진 호랑이"><figcaption>꾸욱 누르면 구깃구깃</figcaption></figure>
-            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,torn1,torn1,torn2,torn2,stand" data-ms="650" src="img/shimeji_h/stand.webp" alt="찢어졌다가 테이프로 붙인 호랑이"><figcaption>찢어지면 테이프</figcaption></figure>
+            <figure class="slip w gif"><img class="anim" data-d="shimeji_h" data-f="stand,angry1,angry2,angry1,angry2,torn2,stand" data-ms="420" src="img/shimeji_h/stand.webp" alt="찢어져서 버럭 화내는 찌글호랭"><figcaption>찢어지면 버럭!</figcaption></figure>
             <figure class="slip w gif"><img src="img/shimeji_h/bed.webp" alt="이불 덮고 자는 호랑이"><figcaption>재우기 하면 이불</figcaption></figure>
           </div>
         </section>
@@ -635,7 +641,7 @@ const minis=['d2','d27','d36','d8','d25','d30','d11','d12','d4'];
 document.querySelectorAll('.h2').forEach((h,i)=>h.insertAdjacentHTML('beforeend',`<svg class="mini dood" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#${minis[i%minis.length]}"/></svg>`));
 
 const rooms=[['home','처음'],['doodle','낙서'],['move','움직이는'],['gallery','사진'],['font','글씨'],['shimeji','시메지'],['cast','게임'],['plan','계획표'],['guest','방명록']];
-$('tabs').insertAdjacentHTML('beforeend',rooms.map(([id,k])=>`<a class="tab" href="#${id}" data-r="${id}"><svg class="dood" aria-hidden="true"><use href="#circ"/></svg>${k}</a>`).join(''));
+$('tabs').insertAdjacentHTML('beforeend',rooms.map(([id,k])=>`<a class="tab" href="#${id}" data-r="${id}"><svg class="dood" aria-hidden="true"><use href="#circ"/></svg>${k}${id==='shimeji'?'<span class="new tabnew">NEW</span>':''}</a>`).join(''));
 let first=true;
 const route=()=>{let h=location.hash.slice(1);const r=rooms.some(x=>x[0]===h)?h:'home';
   document.querySelectorAll('.room').forEach(e=>e.classList.toggle('on',e.dataset.room===r));
@@ -660,13 +666,13 @@ document.querySelectorAll('.kb').forEach(b=>{let n=0,t;b.addEventListener('click
 const hdl=['하하! 왔어?','한 판 할래?','오늘 운 좋다','잭팟 냄새가 나','올인?','콜!','치킨 내기 할래?','ㅋㅋㅋ','주사위 굴려 볼까','딱 한 판만','이번엔 진짜야','하하하!','배고파, 치킨!','충성! 하하','나 잘 그렸지?','돈 복사 중','다 잃어도 괜찮아 하하','어흥!','같이 놀자!','좋아, 가 보자고!'];
 const dl=['…앗','보지 마…','Hallo…','같이 있어도 돼?','헤헤','공 던져 줄래?','쓰다듬어도 돼…','고양이 좋아','…부끄러워','Danke!','나 잘 그렸어?','꼬리 있으면 흔들었을 거야','배고파','산책 갈래?','기다릴게','조용히 있을게','Gut gemacht!','…zzz','어디 가?','좋아해…'];
 $('dgrid').innerHTML=Array.from({length:41},(_,i)=>`<button class="dd" aria-label="낙서 쾨니히 ${i+1}"><span class="say"></span><svg class="dood" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#d${i+1}"/></svg></button>`).join('');
-$('dgrid').addEventListener('click',e=>{const b=e.target.closest('.dd');if(!b)return;const s=b.querySelector('.say');const L=TG()?hdl:dl;s.textContent=L[Math.random()*L.length|0];s.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>s.classList.remove('on'),1700);
+$('dgrid').addEventListener('click',e=>{const b=e.target.closest('.dd');if(!b)return;const s=b.querySelector('.say');const L=b.closest('.room').dataset.ch==='horangi'?hdl:dl;s.textContent=L[Math.random()*L.length|0];s.classList.add('on');clearTimeout(b._t);b._t=setTimeout(()=>s.classList.remove('on'),1700);
   const MV={1:'rock',2:'rock',3:'jump',4:'sway',5:'sway',6:'throb',7:'shake',8:'hop',9:'shake',10:'tilt',12:'sway',14:'sign',15:'sway',16:'sway',17:'sniff',18:'sway',19:'shake',20:'rock',21:'jump',22:'tilt',23:'jump',24:'breathe',25:'breathe',26:'hop',27:'run',28:'shake',29:'squish',30:'squish',31:'squishslow',32:'squish',33:'throb',34:'write',35:'rock',36:'tilt',37:'throb',38:'sway',39:'sway',40:'sign',41:'sway'};
   const n=[...b.parentNode.children].indexOf(b)+1,c=MV[n],sv=b.querySelector('svg');
   if(c&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sv.classList.remove(sv._c);void sv.offsetWidth;sv.classList.add(c);sv._c=c;clearTimeout(b._m);b._m=setTimeout(()=>sv.classList.remove(c),1800)}});
 
 /* 손 흔들기: 두 장 번갈아 */
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const wv=$('waver').querySelector('use');let f=0;setInterval(()=>{f^=1;wv.setAttribute('href',f?'#d2':'#d1')},420)}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const wv=$('waver').querySelector('use');let f=0;setInterval(()=>{f^=1;const P=wv.closest('.room').dataset.ch==='horangi'?'t-':'k-';wv.setAttribute('href','#'+(wv.closest('.room').dataset.ch?P:'')+(f?'d2':'d1'))},420)}
 
 /* 사진 묶음 */
 const P=(f,c)=>({s:`img/photo/${f}`,c});
@@ -704,6 +710,32 @@ $('lockBtn').addEventListener('click',()=>{knock++;if(knock<3){$('lockBtn').text
 
 document.querySelectorAll('.slip,.btn').forEach(e=>e.style.setProperty('--tear',tear()));
 
+/* 쾨니히·호랑이 글·받을 파일 바꾸기 (R 안에서만) */
+function TXT(R,t){const H=t==='horangi';
+    R.querySelectorAll('[data-ht]').forEach(e=>{if(e.dataset.kt==null)e.dataset.kt=e.textContent;e.textContent=H?e.dataset.ht:e.dataset.kt});
+    R.querySelectorAll('[data-hth]').forEach(e=>{if(e.dataset.kth==null)e.dataset.kth=e.innerHTML;e.innerHTML=H?e.dataset.hth:e.dataset.kth});
+    R.querySelectorAll('[data-hpl]').forEach(e=>{if(e.dataset.kpl==null)e.dataset.kpl=e.placeholder;e.placeholder=H?e.dataset.hpl:e.dataset.kpl});
+    R.querySelectorAll('[data-hal]').forEach(e=>{if(e.dataset.kal==null)e.dataset.kal=e.getAttribute('aria-label');e.setAttribute('aria-label',H?e.dataset.hal:e.dataset.kal)});
+    R.querySelectorAll('[data-hf]').forEach(e=>{const A=e.tagName==='A';if(e.dataset.kf==null){e.dataset.kf=A?e.getAttribute('href'):e.dataset.f;e.dataset.kn=A?e.getAttribute('download'):e.dataset.n}
+      const f=H?e.dataset.hf:e.dataset.kf,n=H?e.dataset.hn:e.dataset.kn;if(A){e.setAttribute('href',f);e.setAttribute('download',n)}else{e.dataset.f=f;e.dataset.n=n}});
+    R.querySelectorAll('[data-hh]').forEach(e=>{if(e.dataset.kh==null)e.dataset.kh=e.getAttribute('href');e.setAttribute('href',H?e.dataset.hh:e.dataset.kh)});
+}
+/* 낙서·움직이는 방: 테마와 따로 쾨니히/호랑이 고르기. 두 캐릭터 그림을 k-·t- 이름으로 늘 들고 있음 */
+const SYM2=(()=>{const ids=['hd',...Array.from({length:41},(_,i)=>'d'+(i+1)),'d21c','d21f','d22c','d22f','d23c','d23f'];
+  const host=document.getElementById('d1').parentNode;
+  const add=(nodes,P)=>{const all=new Set();nodes.forEach(n=>{if(n.id)all.add(n.id);n.querySelectorAll('[id]').forEach(e=>all.add(e.id))});
+    let h=nodes.map(n=>new XMLSerializer().serializeToString(n)).join('');
+    h=h.replace(/ id="([^"]+)"/g,(m,x)=>all.has(x)?' id="'+P+x+'"':m).replace(/href="#([^"]+)"/g,(m,x)=>all.has(x)?'href="#'+P+x+'"':m).replace(/url\(#([^)]+)\)/g,(m,x)=>all.has(x)?'url(#'+P+x+')':m);
+    const d=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+h+'</svg>','image/svg+xml').documentElement;
+    [...d.children].forEach(n=>host.appendChild(document.importNode(n,true)))};
+  add(ids.map(x=>document.getElementById(x)).filter(Boolean),'k-');
+  return fetch('img/horangi-sym.svg').then(r=>r.text()).then(txt=>{const d=new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">'+txt+'</svg>','image/svg+xml').documentElement;add([...d.children],'t-')}).catch(()=>{})})();
+function PICK(R,t){R.dataset.ch=t;const P=t==='horangi'?'t-':'k-';
+  R.querySelectorAll('use').forEach(u=>{let o=u.dataset.o;if(o==null){const h=u.getAttribute('href');if(!/^#(hd|d\d+[cf]?)$/.test(h))return;o=u.dataset.o=h}u.setAttribute('href','#'+P+o.slice(1))});
+  R.querySelectorAll('.dd').forEach(b=>b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/쾨니히|호랑이/,t==='horangi'?'호랑이':'쾨니히')));
+  TXT(R,t);R.querySelectorAll('.pick .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch===t))}
+document.querySelectorAll('.room[data-pick]').forEach(R=>{R.querySelectorAll('.pick .btn').forEach(b=>b.addEventListener('click',()=>SYM2.then(()=>PICK(R,b.dataset.ch))));SYM2.then(()=>{if(!R.dataset.ch)PICK(R,TG()?'horangi':'konig')})});
+
 /* 테마: 쾨니히 ↔ 호랑이 (낙서 그림·받을 파일·글 바꿈) */
 (()=>{const K='codfan-theme';let orig=null,hsym=null;
   const kids=()=>[...document.querySelectorAll('symbol#hd'+[...Array(41)].map((_,i)=>',symbol#d'+(i+1)).join('')+',symbol#d21c,symbol#d21f,symbol#d22c,symbol#d22f,symbol#d23c,symbol#d23f')];
@@ -715,14 +747,9 @@ document.querySelectorAll('.slip,.btn').forEach(e=>e.style.setProperty('--tear',
     cur.forEach(n=>n.remove());
     src.forEach(n=>{if(n.id&&document.getElementById(n.id))return;host.appendChild(document.importNode(n,true))});
     document.documentElement.classList.toggle('tiger',t==='horangi');
-    document.querySelectorAll('[data-ht]').forEach(e=>{if(e.dataset.kt==null)e.dataset.kt=e.textContent;e.textContent=t==='horangi'?e.dataset.ht:e.dataset.kt});
-    document.querySelectorAll('[data-hth]').forEach(e=>{if(e.dataset.kth==null)e.dataset.kth=e.innerHTML;e.innerHTML=t==='horangi'?e.dataset.hth:e.dataset.kth});
-    document.querySelectorAll('[data-hpl]').forEach(e=>{if(e.dataset.kpl==null)e.dataset.kpl=e.placeholder;e.placeholder=t==='horangi'?e.dataset.hpl:e.dataset.kpl});
-    document.querySelectorAll('[data-hal]').forEach(e=>{if(e.dataset.kal==null)e.dataset.kal=e.getAttribute('aria-label');e.setAttribute('aria-label',t==='horangi'?e.dataset.hal:e.dataset.kal)});
-    document.querySelectorAll('[data-hf]').forEach(e=>{const A=e.tagName==='A';if(e.dataset.kf==null){e.dataset.kf=A?e.getAttribute('href'):e.dataset.f;e.dataset.kn=A?e.getAttribute('download'):e.dataset.n}
-      const f=t==='horangi'?e.dataset.hf:e.dataset.kf,n=t==='horangi'?e.dataset.hn:e.dataset.kn;if(A){e.setAttribute('href',f);e.setAttribute('download',n)}else{e.dataset.f=f;e.dataset.n=n}});
-    document.querySelectorAll('[data-hh]').forEach(e=>{if(e.dataset.kh==null)e.dataset.kh=e.getAttribute('href');e.setAttribute('href',t==='horangi'?e.dataset.hh:e.dataset.kh)});
+    TXT(document,t);
     document.querySelectorAll('.theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t));
+    SYM2.then(()=>document.querySelectorAll('.room[data-pick]').forEach(R=>PICK(R,t)));
     try{localStorage.setItem(K,t)}catch(e){}}
   document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>set(b.dataset.th)));
   let saved='konig';try{saved=localStorage.getItem(K)||'konig'}catch(e){}
