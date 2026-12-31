@@ -215,12 +215,21 @@ input[type=range]{accent-color:var(--margin);width:150px;height:44px}
 .gbl input,.gbl textarea{flex:1;min-width:0;font:22px/34px var(--hand);color:var(--pen);background:rgba(255,255,255,.35);border:0;border-bottom:2px dashed #b9ae94;padding:2px 6px}
 .gbl input{min-height:44px}.gbl textarea{resize:vertical}
 .gbl input:focus,.gbl textarea:focus{outline:2px solid var(--margin);outline-offset:2px}
-.gbl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:30px}
-.gbn{background:#fbf8ef;padding:16px 18px 12px;box-shadow:1px 3px 6px rgba(60,40,20,.28);clip-path:var(--tear);transform:rotate(var(--r,0deg))}
-.gbn:nth-child(3n+2){background:#f6e6e3}.gbn:nth-child(3n){background:#e9efd9}
+.board{position:relative;margin-top:44px;padding:16px;background:#8a5a33;border:3px solid #2b2b2b;border-radius:14px 20px 12px 18px/18px 12px 20px 14px;box-shadow:2px 5px 0 rgba(43,43,43,.25),inset 0 0 0 3px #a8733f}
+.board::before{content:'';position:absolute;inset:16px;border:3px solid #2b2b2b;border-radius:6px 10px 5px 8px;pointer-events:none;z-index:2}
+.board .label{position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-2deg);z-index:3;background:#fbf8ef;padding:4px 22px;font-size:24px;color:var(--pen);box-shadow:1px 3px 5px rgba(60,40,20,.3);clip-path:var(--tear);white-space:nowrap}
+.board .peek{position:absolute;right:-30px;top:-74px;width:104px;height:110px;z-index:4;pointer-events:none}
+.gbl2{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:30px 24px;padding:40px 26px 30px;min-height:260px;align-items:start;background:#c79a62 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .2 0 0 0 0 .08 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");border-radius:6px 10px 5px 8px}
+.gbw{position:relative;transform:rotate(var(--r,0deg));transition:transform .2s}
+.gbw:hover{transform:rotate(0deg) scale(1.03);z-index:1}
+.gbn{background:#fbf8ef;padding:20px 18px 12px;box-shadow:2px 5px 8px rgba(40,22,8,.45)}
+.gbw:nth-child(4n+2) .gbn{background:#f6e6e3}.gbw:nth-child(4n+3) .gbn{background:#efe2a6}.gbw:nth-child(4n) .gbn{background:#e3ecd4}
 .gbn p{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--lead)}
 .gbn .who{margin-top:8px;text-align:right;color:var(--pen)}.gbn .who small{color:var(--faint);margin-left:8px}
-.gbn.new{outline:2px dashed var(--margin);outline-offset:-6px}
+.gbw.new .gbn{outline:2px dashed var(--margin);outline-offset:-6px}
+.pin{position:absolute;top:-9px;left:calc(50% - 10px);width:20px;height:20px;border-radius:50%;z-index:1;background:radial-gradient(circle at 35% 32%,#fff9 0 3px,transparent 4px),var(--pc,#c8423a);border:2.5px solid #2b2b2b;box-shadow:2px 4px 3px rgba(30,15,5,.45)}
+.gbw:nth-child(4n+2) .pin{--pc:#3d6db5}.gbw:nth-child(4n+3) .pin{--pc:#e0b532}.gbw:nth-child(4n) .pin{--pc:#5d9a4c}
+@media (max-width:600px){.board{padding:10px}.board::before{inset:10px}.gbl2{padding:34px 14px 22px;gap:26px 14px;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.board .peek{right:-14px;width:80px;height:86px;top:-60px}}
 
 .game ul{margin:10px 0 12px;padding-left:22px}
 .game li{margin:2px 0}
@@ -542,7 +551,11 @@ Ich vermisse dich.</textarea>
           <div class="ctl" style="margin-top:8px"><button class="btn r" id="gbBtn" type="submit">쪽지 붙이기</button><span class="small" id="gbSay"></span></div>
         </form>
         <p class="small" id="gbOff" hidden>방명록은 <a href="https://cod-fanbase.github.io/#guest" target="_blank" rel="noopener">진짜 사이트</a>에서 쓸 수 있어.</p>
-        <div class="gbl2" id="gbList" aria-live="polite"></div>
+        <div class="board">
+          <span class="label wob">다 같이 보는 게시판</span>
+          <svg class="peek dood" viewBox="-30 -20 220 230" aria-hidden="true"><use href="#d14"/></svg>
+          <div class="gbl2" id="gbList" aria-live="polite"></div>
+        </div>
       </article>
 
       <article class="room" data-room="plan">
@@ -663,9 +676,9 @@ const GB={form:'https://docs.google.com/forms/d/e/1FAIpQLSfI8eZDwtVIk2Pnw4Wn9n--
 (()=>{const f=$('gbForm'),list=$('gbList'),say=$('gbSay');
   const ok=GB.form&&GB.csv&&/github\.io$|^127\.0\.0\.1$|^localhost$/.test(location.hostname);
   if(!ok){f.hidden=true;$('gbOff').hidden=false;if(!GB.form)$('gbOff').textContent='방명록은 곧 열려. …조금만 기다려 줘.'}
-  const card=(n,m,d,isNew)=>{const c=document.createElement('div');c.className='gbn'+(isNew?' new':'');c.style.setProperty('--r',(Math.random()*3-1.5).toFixed(1)+'deg');
+  const card=(n,m,d,isNew)=>{const w0=document.createElement('div');w0.className='gbw'+(isNew?' new':'');w0.style.setProperty('--r',(Math.random()*6-3).toFixed(1)+'deg');const pin=document.createElement('span');pin.className='pin';const c=document.createElement('div');c.className='gbn';w0.append(pin,c);
     const p=document.createElement('p');p.textContent=m;const w=document.createElement('div');w.className='who';w.textContent='— '+n;
-    if(d){const sm=document.createElement('small');sm.textContent=d;w.appendChild(sm)}c.append(p,w);return c};
+    if(d){const sm=document.createElement('small');sm.textContent=d;w.appendChild(sm)}c.append(p,w);return w0};
   const csv=t=>{const rows=[];let r=[],v='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
     if(q){if(ch=='"'){if(t[i+1]=='"'){v+='"';i++}else q=false}else v+=ch}
     else if(ch=='"')q=true;else if(ch==','){r.push(v);v=''}else if(ch=='\n'){r.push(v);rows.push(r);r=[];v=''}else if(ch!='\r')v+=ch}
