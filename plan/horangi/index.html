@@ -480,22 +480,22 @@ const clampDay=s=>s<START?START:s>END?END:s;
 const monOf=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ds(d)};
 
 const LET=[
-['처음이라 어색하지. 나도 그래. …그래도 같이 적어 보자. 오늘 단 하나만 해도 충분해.','You got this.','d5'],
-['벌써 둘째 주야. 지난주에 한 거, 작아도 다 남아 있어. 내가 다 봤어.','I saw it all.','d34'],
-['피곤하면 쉬어도 돼. 쉬는 것도 계획이야. 대신 물은 꼭 마셔.','Slow is fine too.','d11'],
-['하기 싫은 날엔 제일 작은 것만 하자. 책상에 앉기. 그것도 하나야.','One small step.','d25'],
-['조금씩 모양이 나오지? 나는 보고 있어. …조용히.',"I'm watching.",'d2'],
-['지금까지 꽃 도장 몇 개 찍었는지 세어 봐. 생각보다 많을걸.','Look how much!','d3'],
-['잘 안 된 날도 있었지. 괜찮아. 다시 오늘부터 하면 돼.','Tomorrow is a new day.','d17'],
-['밥은 먹었어? 잠은 잤어? 그게 제일 먼저야.','Eat first, then work.','d11'],
-['오늘 기분 도장 찍었어? 어떤 날이었는지 나도 궁금해.','How are you?','d9'],
-['여기까지 온 거, 나는 알아. 네가 얼마나 했는지.','Proud of you.','d33'],
-['거의 다 왔어. 마지막은 천천히 해도 돼. 기다릴게.',"I'll wait for you.",'d6'],
-['마지막 주야. 끝나면 같이 처음부터 넘겨 보자. …같이 해 줘서 고마워.','Thank you.','d27']];
+['첫 판이다! 어색해도 괜찮아, 하하. 오늘 단 하나만 하면 벌써 본전이야.','Let’s roll!','d2'],
+['벌써 둘째 주! 지난주에 한 거, 작아도 전부 칩으로 쌓여 있어. 내가 다 세어 봤지.','Stack ’em up.','d6'],
+['피곤하면 쉬어! 쉬는 것도 작전이야. 대신 물은 꼭 마셔, 충성!','Rest is a move.','d20'],
+['하기 싫은 날엔 제일 작은 판만 하자. 책상에 앉기! 그것도 한 판 이긴 거야.','Small bets win.','d4'],
+['슬슬 패가 좋아지는데? 나는 다 보고 있었어. 하하!','Good hand!','d5'],
+['지금까지 꽃 도장 몇 개 찍었는지 세어 봐. 생각보다 잭팟일걸?','JACKPOT!','d3'],
+['잘 안 된 판도 있었지. 괜찮아! 판은 또 벌어져. 오늘부터 다시 가자.','New round!','d35'],
+['밥은 먹었어? 치킨이면 더 좋고. 잠도 자고! 그게 제일 먼저야.','Chicken first.','d13'],
+['오늘 기분 도장 찍었어? 어떤 판이었는지 나도 궁금해, 하하.','How’d it go?','d9'],
+['여기까지 온 거, 완전 대박이야. 네가 얼마나 했는지 내가 알지.','Big win!','d33'],
+['거의 다 왔어! 마지막 판은 천천히 해도 돼. 옆에서 응원할게.','Almost there!','d37'],
+['마지막 주다! 끝나면 같이 처음부터 넘겨 보자. 같이 달려 줘서 고마워, 하하!','Thank you!','d2']];
 let WEEKS=[];
 function setPeriod(){const p=D.period||{};START=p.s||ds(new Date());NW=[4,6,8,10,12].includes(+p.n)?+p.n:8;const m0=monOf(START);
 WEEKS=[];for(let i=0;i<NW;i++){const s=i?add(m0,7*i):START,e=add(m0,7*i+6),l=i===NW-1?LET[LET.length-1]:LET[i%(LET.length-1)];WEEKS.push({s,e,txt:l[0],de:l[1],k:l[2]})}
-END=WEEKS[NW-1].e;const f=x=>x.replace(/-/g,'.');$('plede').textContent=`${f(START)} ~ ${f(END)}, ${NW}주. 옆에 있을게.`;$('ps').value=START;$('pn').value=NW;$('stops').style.setProperty('--n',NW);$('stops').classList.toggle('many',NW>8)}
+END=WEEKS[NW-1].e;const f=x=>x.replace(/-/g,'.');$('plede').textContent=`${f(START)} ~ ${f(END)}, ${NW}주. 같이 달려 보자!`;$('ps').value=START;$('pn').value=NW;$('stops').style.setProperty('--n',NW);$('stops').classList.toggle('many',NW>8)}
 const weekOf=s=>{for(let i=0;i<NW;i++)if(s<=WEEKS[i].e)return i;return NW-1};
 const wDays=i=>{const out=[];const mon=add(monOf(START),7*i);for(let k=0;k<7;k++)out.push(add(mon,k));return out};
 const md=s=>{const d=pd(s);return`${d.getMonth()+1}/${d.getDate()}`};
@@ -524,10 +524,10 @@ async function push(){if(!cloud)return;if(busy){again=true;return}busy=true;try{
 function adopt(d){try{if(!d||!d.json||(d.at||0)<=(D.savedAt||0))return false;D=Object.assign(fresh(),JSON.parse(d.json));D.savedAt=d.at;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}const a=document.activeElement;if(!(a&&/INPUT|TEXTAREA/.test(a.tagName)))renderAll();return true}catch(e){return false}}
 (async()=>{try{if(!window.claude||!claude.use)return;const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.doc('data/users/'+id+'/jjigeul');const sn=await ref.get();cloud=ref;if(sn.exists){if(adopt(sn.data()))note('다른 기기 기록 불러왔어');else if(D.savedAt&&(sn.data().at||0)<D.savedAt)push()}else if(D.savedAt&&!(sn.metadata&&sn.metadata.fromCache))push();$('sync').textContent='자동 저장 · 같은 계정이면 폰이랑 컴퓨터 같이 써';ref.onSnapshot(x=>{if(x.exists)adopt(x.data())})}catch(e){cloud=null}})();
 
-const PRAISE=['…잘했어 :)','오, 했구나. 나 봤어.','대단해. 진짜로.','하나 끝! 꽃 줄게.','Gut gemacht… 잘했다는 뜻이야.','나도 옆에서 같이 할게.','헤헤. 도장 꾹.','그거 어려운 거였잖아. 멋있어.'];
+const PRAISE=['하하! 잘했어!','잭팟 터졌다!','대박! 진짜로!','하나 끝! 꽃 줄게!','이번 판은 네 승리야!','충성! 멋있다!','도장 꾹! 하하','그거 어려운 거였잖아? 완전 대박!'];
 const POSES=['d3','d27','d6','d33','d2','d5','d8','d40','d12','d38'];
-const TALK=['…안녕! 오늘도 왔구나.','…나 뛰어왔어. 보고 싶어서.','오늘 단 하나만 하자. 나랑 약속.','물 마셨어?','나 여기 있을게.','힘들면 꽃 도장 하나만 찍어도 돼.','König :)'];
-const DSAY=['오늘은 하나만 해도 충분해','천천히 해. 기다릴게','같이 앉아 있을게','작은 것부터 하자','오늘도 잘 왔어','끝나면 꽃 도장 찍어 줄게','쉬는 것도 하는 거야'];
+const TALK=['하하! 왔어? 오늘 판 벌여 보자!','나 뛰어왔어! 심심했거든.','오늘 단 하나만 하자. 딱 한 판!','물 마셨어? 치킨은?','어흥! 나 여기 있다!','힘들면 꽃 도장 하나만 찍어도 돼. 그것도 이긴 거야!','하하!'];
+const DSAY=['오늘은 딱 한 판만!','천천히 해, 판은 안 도망가','옆에서 응원 중! 하하','작은 판부터 하자','오늘도 왔네! 하하','끝나면 꽃 도장 쾅!','쉬는 것도 작전이야'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let popT=0;
 function pop(t){$('popt').textContent=t||pick(PRAISE);$('popu').setAttribute('href','#'+pick(POSES));$('pop').classList.add('show');clearTimeout(popT);popT=setTimeout(()=>$('pop').classList.remove('show'),2200)}
@@ -559,7 +559,7 @@ MOOD.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.datas
 if(document.activeElement!==$('memo'))$('memo').value=d.memo;$('prev').disabled=cur<=START;$('next').disabled=cur>=END}
 $('one').addEventListener('input',e=>{day(cur).one=e.target.value;save()});
 $('memo').addEventListener('input',e=>{day(cur).memo=e.target.value;save()});
-$('onechk').addEventListener('click',()=>{const d=day(cur);d.oneDone=!d.oneDone;save();renderToday();if(d.oneDone)pop('오늘 단 하나, 끝! 오늘은 성공이야 :)')});
+$('onechk').addEventListener('click',()=>{const d=day(cur);d.oneDone=!d.oneDone;save();renderToday();if(d.oneDone)pop('오늘 단 하나, 끝! 오늘은 이겼다, 하하!')});
 $('blocks').addEventListener('input',e=>{const t=e.target,d=day(cur);if(t.dataset.et)d.blocks[+t.dataset.et].t=t.value;else if(t.dataset.ex)d.blocks[+t.dataset.ex].x=t.value;else return;save()});
 $('setbase').addEventListener('click',()=>{D.base=day(cur).blocks.map(b=>[b.t,b.x]);save();note('이제 이게 매일 기본 할 일이야')});
 $('blocks').addEventListener('click',e=>{const d=day(cur);const c=e.target.closest('[data-b]'),x=e.target.closest('[data-xb]');if(c){const b=d.blocks[+c.dataset.b];b.d=!b.d;save();renderToday();if(b.d)pop()}else if(x){d.blocks.splice(+x.dataset.xb,1);save();renderToday()}});
@@ -573,13 +573,13 @@ let tLen=25*60,tLeft=tLen,tRun=null;
 const tDraw=()=>{$('tt').textContent=`${pad(Math.floor(tLeft/60))}:${pad(tLeft%60)}`;$('tgo').textContent=tRun?'잠깐 멈춤':'시작';$('tk').querySelector('use').setAttribute('href',tRun?'#d34':'#d25')};
 const tStop=()=>{clearInterval(tRun);tRun=null};
 document.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>{tStop();tLen=tLeft=+b.dataset.min*60;tDraw()}));
-$('tgo').addEventListener('click',()=>{if(tRun){tStop()}else{tRun=setInterval(()=>{tLeft--;if(tLeft<=0){tStop();tLeft=tLen;pop('다 했어? 같이 해서 좋았어 :)')}tDraw()},1000)}tDraw()});
+$('tgo').addEventListener('click',()=>{if(tRun){tStop()}else{tRun=setInterval(()=>{tLeft--;if(tLeft<=0){tStop();tLeft=tLen;pop('끝! 같이 해서 신났어, 하하!')}tDraw()},1000)}tDraw()});
 $('treset').addEventListener('click',()=>{tStop();tLeft=tLen;tDraw()});
 
 function renderWeek(){const w=WEEKS[wk];$('wsub').textContent=`${wk+1}주차 · ${md(w.s)} ~ ${md(w.e)}`;
 $('wpills').innerHTML=WEEKS.map((x,i)=>`<button class="btn" data-wp="${i}" aria-pressed="${i===wk}">${i+1}주</button>`).join('');
-$('letter').innerHTML=`<p class="to">${wk+1}주차 쪽지. 너한테.</p><p>${esc(w.txt)}</p><p class="de">${esc(w.de)}</p><p class="sig">— König</p>${pic(w.k,'k')}`;
-const g=D.wgoals[wk]||[];$('wgoals').innerHTML=g.length?g.map((b,i)=>`<li class="nt ${b.d?'done':''}"><button class="chk" role="checkbox" aria-checked="${b.d}" data-g="${i}" aria-label="${esc(b.x)}">${bx(b.d)}</button><input class="tx ed" data-ewg="${i}" value="${esc(b.x)}" aria-label="이번 주 할 일" autocomplete="off"><button class="x" data-xg="${i}" aria-label="지우기">×</button></li>`).join(''):'<li class="nt"><span></span><span class="small">이번 주에 할 거, 여기 적어 줘.</span></li>';
+$('letter').innerHTML=`<p class="to">${wk+1}주차 쪽지. 너한테.</p><p>${esc(w.txt)}</p><p class="de">${esc(w.de)}</p><p class="sig">— 호랑이</p>${pic(w.k,'k')}`;
+const g=D.wgoals[wk]||[];$('wgoals').innerHTML=g.length?g.map((b,i)=>`<li class="nt ${b.d?'done':''}"><button class="chk" role="checkbox" aria-checked="${b.d}" data-g="${i}" aria-label="${esc(b.x)}">${bx(b.d)}</button><input class="tx ed" data-ewg="${i}" value="${esc(b.x)}" aria-label="이번 주 할 일" autocomplete="off"><button class="x" data-xg="${i}" aria-label="지우기">×</button></li>`).join(''):'<li class="nt"><span></span><span class="small">이번 주에 할 거, 여기 적어! 하하</span></li>';
 const days=wDays(wk),st=D.stamps[wk]||{};let n=0,tot=0;
 $('habs').innerHTML=D.habits.map((h,hi)=>{let need=0,got=0;days.forEach((s,k)=>{if(s<START||s>END)return;need++;if(st[hi+'_'+k])got++});const full=need>0&&got===need;return`<tr class="${full?'full':''}"><td class="name"><input class="ed" data-eh="${hi}" value="${esc(h)}" aria-label="습관 이름" autocomplete="off"> <button class="x" data-xh="${hi}" aria-label="${esc(h)} 지우기">×</button></td>${days.map((s,k)=>{if(s<START||s>END)return`<td><span class="pre" title="${s<START?'시작 전':'끝난 뒤'}">${s<START?'시작 전':'끝'}</span></td>`;tot++;const on=!!st[hi+'_'+k];if(on)n++;return`<td><button class="st" role="checkbox" aria-checked="${on}" data-h="${hi}_${k}" aria-label="${esc(h)} ${md(s)}">${flw(on,((hi*7+k)*37)%40-20)}</button></td>`}).join('')}<td class="ks">${full?`<svg class="kst" viewBox="0 0 120 120" role="img" aria-label="일주일 다 채움, 덩어리 호랑이 도장"><use href="#kb"/></svg>`:''}</td></tr>`}).join('');
 $('hcnt').textContent=`${n} / ${tot}`}
@@ -603,20 +603,20 @@ if(sel&&sel.startsWith(mon)){const c=D.cal[sel]||{},dt=pd(sel);$('drawer').hidde
 $('mtabs').addEventListener('click',e=>{const b=e.target.closest('[data-mo]');if(b){mon=b.dataset.mo;sel='';renderMonth()}});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){sel=sel===b.dataset.d?'':b.dataset.d;renderMonth()}});
 const cal=s=>D.cal[s]||(D.cal[s]={});
-$('dgut').addEventListener('click',()=>{const c=cal(sel);c.g=!c.g;save();renderMonth();if(c.g)pop($('mst')?'한 달 다 채웠어! 호랑이 도장 쾅.':'이 날, 꽃 도장 꾹.')});
+$('dgut').addEventListener('click',()=>{const c=cal(sel);c.g=!c.g;save();renderMonth();if(c.g)pop($('mst')?'한 달 다 채웠어! 호랑이 도장 쾅.':'이 날, 꽃 도장 쾅! 하하')});
 $('dnote').addEventListener('input',e=>{cal(sel).note=e.target.value;save();const b=document.querySelector(`[data-d="${sel}"]`);if(b){let n=b.querySelector('.nt');if(!n){n=document.createElement('span');n.className='nt';b.querySelector('.n').after(n)}n.textContent=e.target.value}});
 $('dgo').addEventListener('click',()=>{cur=clampDay(sel);go('today')});
 
 function renderGoals(){$('goals').innerHTML=D.goals.map((g,gi)=>{const a=g.steps.filter(s=>s.d).length,p=g.steps.length?Math.round(a/g.steps.length*100):0;return`<section class="card ${['lem','sky','pk','lf',''][gi%5]} goal" style="--r:${[-.8,.6,-.4,.9,-.6][gi%5]}deg"><h3><input class="ed" data-egn="${gi}" value="${esc(g.n)}" aria-label="목표 이름" autocomplete="off"><small>${p}%</small></h3><div class="bar"><i><b style="width:${p}%"></b></i></div><ul class="todo">${g.steps.map((s,si)=>`<li class="nt ${s.d?'done':''}"><button class="chk" role="checkbox" aria-checked="${s.d}" data-s="${gi}_${si}" aria-label="${esc(s.x)}">${bx(s.d)}</button><input class="tx ed" data-es="${gi}_${si}" value="${esc(s.x)}" aria-label="단계" autocomplete="off"><button class="x" data-xs="${gi}_${si}" aria-label="지우기">×</button></li>`).join('')}</ul><form class="row" data-as="${gi}"><input class="line" placeholder="단계 더하기" aria-label="${esc(g.n)} 단계 더하기" autocomplete="off"><button class="btn y">+</button></form><p style="text-align:right"><button class="x" data-xgo="${gi}" style="width:auto;font-size:16px">목표 지우기</button></p></section>`}).join('');heads()}
 $('goals').addEventListener('input',e=>{const t=e.target;if(t.dataset.egn){D.goals[+t.dataset.egn].n=t.value;save()}else if(t.dataset.es){const[g,s2]=t.dataset.es.split('_').map(Number);D.goals[g].steps[s2].x=t.value;save()}});
-$('goals').addEventListener('click',e=>{const c=e.target.closest('[data-s]'),x=e.target.closest('[data-xs]'),xg=e.target.closest('[data-xgo]');if(c){const[g,s]=c.dataset.s.split('_').map(Number);const st=D.goals[g].steps[s];st.d=!st.d;save();renderGoals();if(st.d){const all=D.goals[g].steps.every(z=>z.d);pop(all?`${D.goals[g].n}… 다 했어! 정말 대단해.`:undefined)}}else if(x){const[g,s]=x.dataset.xs.split('_').map(Number);D.goals[g].steps.splice(s,1);save();renderGoals()}else if(xg){if(xg.textContent==='한 번 더 누르면 지워져'){D.goals.splice(+xg.dataset.xgo,1);save();renderGoals()}else xg.textContent='한 번 더 누르면 지워져'}});
+$('goals').addEventListener('click',e=>{const c=e.target.closest('[data-s]'),x=e.target.closest('[data-xs]'),xg=e.target.closest('[data-xgo]');if(c){const[g,s]=c.dataset.s.split('_').map(Number);const st=D.goals[g].steps[s];st.d=!st.d;save();renderGoals();if(st.d){const all=D.goals[g].steps.every(z=>z.d);pop(all?`${D.goals[g].n}, 다 해냈다! 완전 잭팟, 하하!`:undefined)}}else if(x){const[g,s]=x.dataset.xs.split('_').map(Number);D.goals[g].steps.splice(s,1);save();renderGoals()}else if(xg){if(xg.textContent==='한 번 더 누르면 지워져'){D.goals.splice(+xg.dataset.xgo,1);save();renderGoals()}else xg.textContent='한 번 더 누르면 지워져'}});
 $('goals').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('[data-as]');const i=f.querySelector('input');const x=i.value.trim();if(!x)return;D.goals[+f.dataset.as].steps.push({x,d:false});save();renderGoals()});
 $('addg').addEventListener('submit',e=>{e.preventDefault();const n=$('ng').value.trim();if(!n)return;D.goals.push({id:uid(),n,steps:[]});$('ng').value='';save();renderGoals()});
 
 function render(){if(room==='today')renderToday();else if(room==='week')renderWeek();else if(room==='month')renderMonth();else renderGoals()}
 function renderAll(){setPeriod();cur=clampDay(cur);wk=Math.min(wk,NW-1);heads();render()}
 $('pset').addEventListener('click',()=>{$('pform').hidden=!$('pform').hidden});
-$('pform').addEventListener('submit',e=>{e.preventDefault();const v=$('ps').value;if(!v)return;D.period={s:v,n:+$('pn').value};setPeriod();cur=clampDay(realToday);wk=weekOf(cur);mon=cur.slice(0,7);sel='';$('pform').hidden=true;save();render();note('기간 정했어. 같이 가자')});
+$('pform').addEventListener('submit',e=>{e.preventDefault();const v=$('ps').value;if(!v)return;D.period={s:v,n:+$('pn').value};setPeriod();cur=clampDay(realToday);wk=weekOf(cur);mon=cur.slice(0,7);sel='';$('pform').hidden=true;save();render();note('기간 정했다! 같이 달리자!')});
 {const d=new Date();$('hdate').textContent=`${d.getFullYear()}. ${d.getMonth()+1}. ${d.getDate()}. ${DAY[d.getDay()]}요일 · 맑음`}
 tDraw();heads();go(location.hash.slice(1)||'today',false);
 
