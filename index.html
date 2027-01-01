@@ -500,7 +500,7 @@ dialog .nav .btn{padding:4px 12px;font-size:19px}dialog .nav span{font-size:19px
       </article>
 
       <article class="room" data-room="font">
-        <div class="h2"><h2 class="wob" data-ht="쾨니히 글씨">내 글씨</h2><span data-ht="쾨니히가 직접 만든 손글씨 글꼴 두 개. 꽤 멋지지?">직접 만든 손글씨 글꼴 두 개</span> <a class="btn s abtn" id="abtn" href="https://ixoxiartison.wixsite.com/koenig-typeface-kr" data-en="https://ixoxiartison.wixsite.com/koenig-typeface" target="_blank" rel="noopener" style="text-decoration:none"><span class="alb">글꼴 소개 보기</span></a></div>
+        <div class="h2"><h2 class="wob" data-ht="쾨니히 글씨">내 글씨</h2><span data-ht="쾨니히가 직접 만든 손글씨 글꼴 두 개. 꽤 멋지지?">직접 만든 손글씨 글꼴 두 개</span> <a class="btn s abtn" id="abtn" href="https://ixoxiartison.wixsite.com/koenig-typeface-kr" data-ko="https://ixoxiartison.wixsite.com/koenig-typeface-kr" data-en="https://ixoxiartison.wixsite.com/koenig-typeface" target="_blank" rel="noopener" style="text-decoration:none"><span class="alb">글꼴 소개 보기</span></a></div>
         <p class="small">영문·독일어(ä ö ü ß) 전용이라 한글은 기본 글꼴로 보여.</p>
         <div class="ft2" style="margin-top:14px">
           <div class="slip w spm"><h3>또박체 <span>KonigDruckschrift</span></h3><div class="out" id="o1" style="font-family:KonigDruck,cursive"></div></div>
@@ -749,14 +749,13 @@ function LANG(){const en=ISEN();
     if(e.tagName==='TEXTAREA')continue;
     for(const n of e.childNodes){if(n.nodeType!==3)continue;
       if(en){const t0=n.data.trim();if(HAN.test(t0)){const t=TR(t0);if(t!=null){n._ko=n.data;n.data=n.data.replace(t0,t)}}}else if(n._ko!=null){n.data=n._ko;n._ko=null}}}
-  document.title=en?'CoD Fan Base':'콜옵 덕질 기지'}
+  document.title=en?'CoD Fan Base':'콜옵 덕질 기지';const ab=document.getElementById('abtn');if(ab)ab.href=en?ab.dataset.en:ab.dataset.ko}
 (()=>{const K='codfan-lang';
   const set=l=>{document.documentElement.lang=l;LANG();document.querySelectorAll('.theme [data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===l));try{localStorage.setItem(K,l)}catch(e){}};
   document.querySelectorAll('.theme [data-lg]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.lg)));
   window.addEventListener('load',()=>{let l='ko';try{l=localStorage.getItem(K)||(navigator.language||'').slice(0,2)}catch(e){}if(l==='en')set('en')})})();
 
-/* 글꼴 소개: 영어면 영어 사이트로 */
-(()=>{const a=document.getElementById('abtn');if(!a)return;const ko=a.getAttribute('href');a.addEventListener('click',()=>{a.href=ISEN()?a.dataset.en:ko})})();
+
 /* 쾨니히·호랑이 글·받을 파일 바꾸기 (R 안에서만) */
 function TXT(R,t){const H=t==='horangi';
     R.querySelectorAll('[data-ht]').forEach(e=>{if(e.dataset.kt==null)e.dataset.kt=e.textContent;e.textContent=H?e.dataset.ht:e.dataset.kt});
