@@ -150,6 +150,22 @@ body.desk #dbar{display:flex}
 #dbar button{app-region:no-drag;-webkit-app-region:no-drag}
 body.desk .crit{width:52px;animation-duration:26s}
 #goals{display:block}#goals>.goals{margin-bottom:34px}.pgrp{margin-bottom:34px}.pri{display:flex;align-items:center;gap:10px;font:30px var(--hand);margin:0 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:10px}
+.bnote h3{font-size:22px;margin:0 0 6px}
+.bnote textarea{width:100%;min-height:130px;resize:vertical;font:20px/32px var(--hand);background:repeating-linear-gradient(transparent 0 30px,rgba(40,40,40,.22) 30px 32px);border:0;padding:0 4px;filter:none}
+.bpin{width:16px;height:16px;vertical-align:-2px}
+.cork{position:relative;isolation:isolate;margin-top:30px;padding:22px 22px 30px}
+.cork::before{content:"";position:absolute;inset:0;z-index:-1;background:#dcae72;background-image:radial-gradient(#b98248 1.8px,transparent 2.2px),radial-gradient(#efc690 1.6px,transparent 2px);background-size:17px 15px,23px 21px;background-position:0 0,8px 6px;border:4px solid var(--ink);border-radius:26px 12px 30px 14px/16px 28px 12px 24px;filter:url(#wob)}
+.cork::after{content:"";position:absolute;inset:10px;z-index:-1;border:3px dashed rgba(90,55,20,.35);border-radius:20px 10px 24px 12px;filter:url(#wob);pointer-events:none}
+.cork h3{position:relative;isolation:isolate;font-size:24px;margin:0 0 10px;display:inline-block;padding:2px 14px;transform:rotate(-1.5deg)}
+.cork h3::before{content:"";position:absolute;inset:0;z-index:-1;background:#fffefa;border:3px solid var(--ink);border-radius:14px 6px 16px 8px;filter:url(#wob)}
+.pins{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.wtag{flex-basis:100%;font-size:20px;margin:6px 0 -4px;color:#fffefa;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.pnote{position:relative;isolation:isolate;width:min(230px,100%);padding:20px 16px 16px;font-size:18px;line-height:1.45;white-space:pre-wrap;transform:rotate(var(--r))}
+.pnote::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c,#fff);border:3px solid var(--ink);border-radius:6px 14px 4px 18px/16px 4px 14px 6px;box-shadow:4px 5px 0 rgba(60,35,10,.35);filter:url(#wob)}
+.pnote::after{content:"";position:absolute;right:-2px;bottom:-2px;width:22px;height:22px;z-index:-1;background:linear-gradient(135deg,transparent 48%,rgba(0,0,0,.18) 50%);filter:url(#wob)}
+.pnote b{display:block;font-size:16px;color:#555;margin-bottom:2px}
+.ppin{position:absolute;top:-11px;left:50%;width:20px;height:20px;margin-left:-10px;border-radius:55% 45% 50% 50%;background:#ff5a5a;border:3px solid var(--ink);box-shadow:inset -3px -3px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.5);filter:url(#wob)}
 .goal.wonc{position:relative}
 .gst{position:absolute;right:-26px;top:-40px;width:clamp(96px,12vw,124px);transform:rotate(-12deg);pointer-events:none;filter:url(#wob);z-index:3;animation:mstin .5s cubic-bezier(.3,1.8,.5,1)}
 .gwon{font-size:17px;color:#e0457b;margin:2px 0 4px}
@@ -250,6 +266,7 @@ header .me{width:min(250px,62%);order:-1;margin-bottom:-10px;justify-self:end;ma
 #pop>svg{width:104px}#pop .bub{margin-bottom:96px;font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.lgsw{margin:6px 0 2px;display:flex;gap:6px}.lgsw .btn[aria-pressed=true]{background:#bfe0f0}
 </style>
 </head>
 <body>
@@ -330,6 +347,7 @@ header .me{width:min(250px,62%);order:-1;margin-bottom:-10px;justify-self:end;ma
       <p class="date" id="hdate"></p>
       <h1><em>찌글니히</em>와<br>알찬 생활</h1>
       <p class="de">jeden Tag mit dir :)</p>
+      <p class="lgsw"><button class="btn s" type="button" data-lg="ko" aria-pressed="true">한국어</button> <button class="btn s" type="button" data-lg="en" aria-pressed="false">English</button></p>
       <p class="lede"><span id="plede"></span> <button class="btn s" id="pset" type="button">기간 정하기</button></p>
       <form class="row pform" id="pform" hidden><label class="small">시작 <input type="date" class="line" id="ps" required></label><label class="small">기간 <select class="line" id="pn"><option value="4">4주</option><option value="6">6주</option><option value="8">8주</option><option value="10">10주</option><option value="12">12주</option></select></label><button class="btn y">이걸로 할래</button></form>
       <p id="dappw" hidden><button class="btn s" id="dapp" type="button">바탕화면에 띄우기</button> <span class="small" id="dappt">컴퓨터 Claude 앱에서 깔면 창으로 띄워 둘 수 있어</span></p>
@@ -428,6 +446,17 @@ header .me{width:min(250px,62%);order:-1;margin-bottom:-10px;justify-self:end;ma
           <button class="btn s" id="dgo">이 날 할 일 보기</button>
         </div>
       </section>
+    </article>
+
+    <article class="room" data-room="board">
+      <div class="h2"><h2>한 주 돌아보기</h2><span>잘한 것 · 챙길 것 · 다짐을 적으면 아래 보드에 꽂혀</span></div>
+      <div class="pills" id="bpills"></div>
+      <div class="grid3">
+        <section class="card lem bnote" style="--r:-.7deg"><h3>이번 주 잘한 것 3가지</h3><textarea class="line" data-bk="good" placeholder="1.&#10;2.&#10;3." aria-label="이번 주 잘한 것"></textarea></section>
+        <section class="card pk bnote" style="--r:.6deg"><h3>다음 주 꼭 챙길 것</h3><textarea class="line" data-bk="next" placeholder="다음 주 핵심 3~5개" aria-label="다음 주 꼭 챙길 것"></textarea></section>
+        <section class="card lf bnote" style="--r:-.4deg"><h3>나한테 하는 다짐</h3><textarea class="line" data-bk="vow" placeholder="나한테 해 주고 싶은 말" aria-label="나한테 하는 다짐"></textarea></section>
+      </div>
+      <section class="cork"><h3>지난 주들 모아 보기</h3><div class="pins" id="pins"></div></section>
     </article>
 
     <article class="room" data-room="goals">
@@ -540,8 +569,8 @@ function pop(t){$('popt').textContent=t||pick(PRAISE);$('popu').setAttribute('hr
 let noteT=0;function note(t){$('note').textContent=t;$('note').classList.add('show');clearTimeout(noteT);noteT=setTimeout(()=>$('note').classList.remove('show'),1800)}
 $('me').addEventListener('click',()=>{const s=$('mesay');s.textContent=pick(TALK);s.classList.add('on');clearTimeout(s._t);s._t=setTimeout(()=>s.classList.remove('on'),2400)});
 
-const ROOMS=[['today','오늘'],['week','이번 주'],['month','한 달'],['goals','목표']];
-$('tabs').innerHTML=ROOMS.map(([k,n],i)=>`<button class="tab" data-go="${k}" style="transform:rotate(${[-2,1.5,-1,2][i]}deg)">${n}</button>`).join('');
+const ROOMS=[['today','오늘'],['week','이번 주'],['month','한 달'],['board','보드'],['goals','목표']];
+$('tabs').innerHTML=ROOMS.map(([k,n],i)=>`<button class="tab" data-go="${k}" style="transform:rotate(${[-2,1.5,-1,2,-1.5][i]}deg)">${n}</button>`).join('');
 let room='today';
 function go(k,push=true){if(!ROOMS.some(r=>r[0]===k))k='today';room=k;document.querySelectorAll('.room').forEach(r=>r.classList.toggle('on',r.dataset.room===k));document.querySelectorAll('.tab').forEach(t=>{if(t.dataset.go===k)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});if(push&&location.hash!=='#'+k)history.replaceState(null,'','#'+k);render()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
@@ -625,7 +654,16 @@ $('goals').addEventListener('click',e=>{const c=e.target.closest('[data-s]'),x=e
 $('goals').addEventListener('submit',e=>{e.preventDefault();const f=e.target.closest('[data-as]');const i=f.querySelector('input');const x=i.value.trim();if(!x)return;D.goals[+f.dataset.as].steps.push({x,d:false});save();renderGoals()});
 $('addg').addEventListener('submit',e=>{e.preventDefault();const n=$('ng').value.trim();if(!n)return;D.goals.push({id:uid(),n,steps:[]});$('ng').value='';save();renderGoals()});
 
-function render(){if(room==='today')renderToday();else if(room==='week')renderWeek();else if(room==='month')renderMonth();else renderGoals()}
+let bwk=null;const BK=[['good','잘한 것','#fff35c'],['next','챙길 것','#ffc4d6'],['vow','다짐','#bfe6ff']];
+
+function renderBoard(){if(bwk===null)bwk=wk;D.board=D.board||{};const w=D.board[bwk]||{};
+$('bpills').innerHTML=WEEKS.map((x,i)=>{const has=BK.some(([k])=>((D.board[i]||{})[k]||'').trim());return`<button class="btn" data-bw="${i}" aria-pressed="${i===bwk}">${i+1}주 (${md(x.s)}~${md(x.e)})${has?' <svg class="bpin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="6" fill="#ff5a5a" stroke="#1a1a1a" stroke-width="2"/></svg>':''}</button>`}).join('');
+document.querySelectorAll('[data-bk]').forEach(t=>t.value=w[t.dataset.bk]||'');renderPins()}
+function renderPins(){let n=0;const h=WEEKS.map((x,i)=>{const w=(D.board||{})[i]||{};const ns=BK.filter(([k])=>(w[k]||'').trim());if(!ns.length)return'';return`<p class="wtag">${i+1}주 (${md(x.s)}~${md(x.e)})</p>`+ns.map(([k,l,c])=>{n++;return`<div class="pnote" style="--c:${c};--r:${(n*37)%9-4}deg"><i class="ppin"></i><b>${l}</b>${esc(w[k].trim())}</div>`}).join('')}).join('');
+$('pins').innerHTML=h||'<div class="pnote" style="--c:#fffefa;--r:-2deg"><i class="ppin"></i>아직 붙인 쪽지가 없어. 위에 이번 주 거 적으면 여기 꽂혀!</div>'}
+$('bpills').addEventListener('click',e=>{const b=e.target.closest('[data-bw]');if(b){bwk=+b.dataset.bw;renderBoard()}});
+document.querySelectorAll('[data-bk]').forEach(t=>t.addEventListener('input',()=>{D.board=D.board||{};(D.board[bwk]=D.board[bwk]||{})[t.dataset.bk]=t.value;save();renderPins()}));
+function render(){if(room==='today')renderToday();else if(room==='week')renderWeek();else if(room==='month')renderMonth();else if(room==='board')renderBoard();else renderGoals()}
 function renderAll(){setPeriod();cur=clampDay(cur);wk=Math.min(wk,NW-1);heads();render()}
 $('pset').addEventListener('click',()=>{$('pform').hidden=!$('pform').hidden});
 $('pform').addEventListener('submit',e=>{e.preventDefault();const v=$('ps').value;if(!v)return;D.period={s:v,n:+$('pn').value};setPeriod();cur=clampDay(realToday);wk=weekOf(cur);mon=cur.slice(0,7);sel='';$('pform').hidden=true;save();render();note('기간 정했어. 같이 가자')});
@@ -648,6 +686,54 @@ const b=$('dapp');$('dappw').hidden=false;const set=s=>{if(s==='installed'&&dk.i
 b.addEventListener('click',async()=>{const s=await dk.install.state();if(s==='installed'&&dk.install.open){dk.install.open().catch(()=>{})}else{const r=await dk.install.request().catch(()=>'failed');set(r==='installed'?'installed':s)}})}catch(e){}})();
 
 }
+</script>
+<script>
+/* 영어: English 고르면 한국어 글을 사전(EN)대로 바꿔 보여 줌. 기록(할 일 등)은 그대로 */
+(()=>{const EN={"한 주 돌아보기": "Looking back on the week", "잘한 것 · 챙길 것 · 다짐을 적으면 아래 보드에 꽂혀": "Write what went well, what to remember and a promise — they get pinned to the board below", "이번 주 잘한 것 3가지": "3 things that went well this week", "이번 주 잘한 것": "What went well this week", "다음 주 꼭 챙길 것": "Must-dos for next week", "다음 주 핵심 3~5개": "3–5 key things for next week", "나한테 하는 다짐": "A promise to myself", "나한테 해 주고 싶은 말": "Something I want to tell myself", "지난 주들 모아 보기": "All past weeks", "보드": "Board", "잘한 것": "Went well", "챙길 것": "Remember", "다짐": "Promise", "아직 붙인 쪽지가 없어. 위에 이번 주 거 적으면 여기 꽂혀!": "No notes pinned yet. Write this week's above and they'll show up here!","찌글니히와 알찬 생활": "Busy Days with Scribble Nihi", "호랑이와 알찬 생활": "Busy Days with Horangi", "찌글니히": "Scribble Nihi", "호랑이": "Horangi", "와": "&", "알찬 생활": "Busy Days", "같이 놀래?": "Wanna play?", "찌글니히 · 바탕화면": "Scribble Nihi · desktop", "호랑이 · 바탕화면": "Horangi · desktop", "맨 위에 고정": "Keep on top", "고정 풀기": "Unpin", "내리기": "Minimize", "기간 정하기": "Set the length", "시작": "Start", "기간": "Length", "4주": "4 weeks", "6주": "6 weeks", "8주": "8 weeks", "10주": "10 weeks", "12주": "12 weeks", "이걸로 할래": "Use this", "바탕화면에 띄우기": "Put it on the desktop", "바탕화면 앱 열기": "Open the desktop app", "컴퓨터 Claude 앱에서 깔면 창으로 띄워 둘 수 있어": "Install it in the Claude desktop app to keep it open in a window", "앱으로 깔면 창으로 띄워 둘 수 있어": "Install it as an app to keep it open in a window", "이미 깔려 있어": "Already installed", "바탕화면 앱": "Desktop app", "고정은 허락이 있어야 돼": "Pinning needs permission", "지금은 고정이 안 돼": "Can't pin right now", "목표": "Goals", "두 팔 벌리고 뛰는 쾨니히, 누르면 말해요": "König running with open arms — tap to hear him", "두 팔 벌리고 뛰는 호랑이, 누르면 말해요": "Horangi running with open arms — tap to hear him", "주마다 길. 누르면 그 주로 가요": "One stop per week. Tap to jump to that week", "계획표": "Planner", "오늘": "Today", "전날": "Previous day", "다음 날": "Next day", "오늘로": "Back to today", "오늘 단 하나": "Today's one thing", "오늘 단 하나 다 했어요": "Today's one thing is done", "이것만 하면 오늘은 성공이야": "Do just this and today's a win", "할 일": "To-do", "시간": "Time", "할 일 적기": "Add a task", "적기": "Add", "기본 할 일로 되돌리기": "Reset to default tasks", "지금 할 일을 기본으로": "Make these the default", "글자를 누르면 바로 고칠 수 있어.": "Tap any text to edit it.", "오늘 기분 도장": "Today's mood stamp", "같이 집중하기": "Focus together", "25분": "25 min", "50분": "50 min", "10분": "10 min", "처음부터": "Reset", "오늘 메모": "Today's notes", "읽은 거, 필사, 떠오른 생각…": "Things you read, copied out, thought of…", "이번 주": "This week", "이번 주에 할 것": "This week's goals", "이번 주 목표 적기": "Add a goal for this week", "7일 꽃 도장판": "7-day flower stamp board", "습관": "Habit", "월": "Mon", "화": "Tue", "수": "Wed", "목": "Thu", "금": "Fri", "토": "Sat", "일": "Sun", "일주일 도장": "Full-week stamp", "습관 더하기 (모든 주에 생겨)": "Add a habit (shows up every week)", "더하기": "Add", "한 달": "Month", "날짜를 누르면 꽃 도장이랑 한 줄 메모": "Tap a date for a flower stamp and a one-line note", "이 날 꽃 도장": "Flower stamp for this day", "도장": "Stamp", "이 날 한 줄 (예: 책 한 권 끝!)": "One line for this day (e.g. finished a book!)", "이 날 할 일 보기": "See this day's tasks", "내 목표": "My goals", "단계를 체크하면 바가 차올라": "Check off steps and the bar fills up", "새 목표 이름": "New goal name", "목표 만들기": "Create goal", "기록은 이 기기에 저장돼": "Your records are saved on this device", "콜 오브 듀티와 등장인물은 Activision 것이에요. 비영리 팬 창작물이에요.": "Call of Duty and its characters belong to Activision. This is non-commercial fan work.", "그림판 낙서: 전부 직접 그림": "Scribbles: all hand-drawn", "이번 주 할 일": "This week's task", "습관 이름": "Habit name", "지우기": "Delete", "시작 전": "Not started", "끝난 뒤": "Finished", "끝": "End", "목표 이름": "Goal name", "단계": "Step", "단계 더하기": "Add a step", "목표 지우기": "Delete goal", "한 번 더 누르면 지워져": "Tap once more to delete", "다른 기기 기록 불러왔어": "Loaded your records from another device", "자동 저장 · 같은 계정이면 폰이랑 컴퓨터 같이 써": "Autosaves · same account works on phone and computer", "기분 도장 꾹": "Mood stamped", "잠깐 멈춤": "Pause", "이제 이게 매일 기본 할 일이야": "These are now your daily defaults", "기본 할 일로 되돌렸어": "Reset to the default tasks", "다 이룬 목표": "Goals achieved", "반짝": "Sparkly", "좋아": "Good", "그냥": "Meh", "졸려": "Sleepy", "부끄": "Shy", "울적": "Blue", "최고!": "Best!", "웃겨": "LOL", "아침": "Morning", "일어나서 물 한 잔": "A glass of water after waking up", "오전": "Late morning", "제일 중요한 일 1시간": "One hour on the most important thing", "점심": "Lunch", "밥 잘 먹기": "Eat a proper meal", "오후": "Afternoon", "하고 싶은 거 하기": "Do something you want to", "저녁": "Evening", "산책이나 운동": "A walk or a workout", "밤": "Night", "씻고 일찍 눕기": "Wash up and lie down early", "몸 챙기기": "Take care of my body", "스트레칭 매일": "Stretch every day", "일주일에 세 번 걷기": "Walk three times a week", "물 많이 마시기": "Drink lots of water", "책 한 권 끝내기": "Finish a book", "읽을 책 고르기": "Pick a book", "절반 읽기": "Read half", "끝까지 읽기": "Read to the end", "한 줄 감상 쓰기": "Write a one-line review", "방 정리": "Tidy my room", "책상 치우기": "Clear the desk", "옷장 정리": "Sort the closet", "안 쓰는 거 버리기": "Throw out what I don't use", "물 마시기": "Drink water", "스트레칭": "Stretch", "책 10쪽": "10 pages of a book", "일찍 자기": "Sleep early", "처음이라 어색하지. 나도 그래. …그래도 같이 적어 보자. 오늘 단 하나만 해도 충분해.": "It feels awkward at first. Same for me. …but let's write it down together. Just one thing today is enough.", "벌써 둘째 주야. 지난주에 한 거, 작아도 다 남아 있어. 내가 다 봤어.": "Week two already. What you did last week is all still here, even the small things. I saw it all.", "피곤하면 쉬어도 돼. 쉬는 것도 계획이야. 대신 물은 꼭 마셔.": "If you're tired, rest. Resting is part of the plan. Just drink some water.", "하기 싫은 날엔 제일 작은 것만 하자. 책상에 앉기. 그것도 하나야.": "On days you don't want to, let's do the smallest thing. Sit at the desk. That counts.", "조금씩 모양이 나오지? 나는 보고 있어. …조용히.": "It's starting to take shape, right? I'm watching. …quietly.", "지금까지 꽃 도장 몇 개 찍었는지 세어 봐. 생각보다 많을걸.": "Count how many flower stamps you have so far. More than you think.", "잘 안 된 날도 있었지. 괜찮아. 다시 오늘부터 하면 돼.": "Some days didn't go well. That's okay. We just start again today.", "밥은 먹었어? 잠은 잤어? 그게 제일 먼저야.": "Did you eat? Did you sleep? Those come first.", "오늘 기분 도장 찍었어? 어떤 날이었는지 나도 궁금해.": "Did you stamp your mood today? I want to know what kind of day it was.", "여기까지 온 거, 나는 알아. 네가 얼마나 했는지.": "You made it this far. I know how much you did.", "거의 다 왔어. 마지막은 천천히 해도 돼. 기다릴게.": "Almost there. Take the last stretch slowly. I'll wait.", "마지막 주야. 끝나면 같이 처음부터 넘겨 보자. …같이 해 줘서 고마워.": "Last week. When it's done, let's flip back through it together. …thank you for doing this with me.", "옆에 있을게.": "I'll be right here.", "…잘했어 :)": "…well done :)", "오, 했구나. 나 봤어.": "Oh, you did it. I saw.", "대단해. 진짜로.": "Amazing. Really.", "하나 끝! 꽃 줄게.": "One down! Have a flower.", "Gut gemacht… 잘했다는 뜻이야.": "Gut gemacht… it means well done.", "나도 옆에서 같이 할게.": "I'll do it with you, right here.", "헤헤. 도장 꾹.": "Hehe. Stamp.", "그거 어려운 거였잖아. 멋있어.": "That was a hard one. You're cool.", "…안녕! 오늘도 왔구나.": "…hi! You came again today.", "…나 뛰어왔어. 보고 싶어서.": "…I ran over. I missed you.", "오늘 단 하나만 하자. 나랑 약속.": "Let's do just one thing today. Promise me.", "물 마셨어?": "Did you drink water?", "나 여기 있을게.": "I'll be here.", "힘들면 꽃 도장 하나만 찍어도 돼.": "If it's hard, one flower stamp is enough.", "오늘은 하나만 해도 충분해": "One thing is enough today", "천천히 해. 기다릴게": "Take your time. I'll wait", "같이 앉아 있을게": "I'll sit with you", "작은 것부터 하자": "Let's start small", "오늘도 잘 왔어": "Glad you came today", "끝나면 꽃 도장 찍어 줄게": "I'll stamp a flower when you're done", "쉬는 것도 하는 거야": "Resting counts too", "오늘 단 하나, 끝! 오늘은 성공이야 :)": "Today's one thing, done! Today's a win :)", "다 했어? 같이 해서 좋았어 :)": "Done? I liked doing it together :)", "이번 주에 할 거, 여기 적어 줘.": "Write this week's plans here.", "일주일 다 채움, 덩어리니히 도장": "Full week — blob Nihi stamp", "일주일 다 채웠어! 덩어리니히 도장 꾹.": "Full week! Blob Nihi stamp.", "한 달 다 채웠어! 찌글니히 도장 쾅.": "Full month! Scribble Nihi stamp.", "이 날, 꽃 도장 꾹.": "Flower stamp for this day.", "다 이룬 목표, 찌글니히 도장": "Goal achieved — Scribble Nihi stamp", "하고 있는 목표가 없어. 새로 하나 적어 볼까?": "No goals in progress. Want to write a new one?", "기간 정했어. 같이 가자": "Length set. Let's go together", "— König": "— König", "첫 판이다! 어색해도 괜찮아, 하하. 오늘 단 하나만 하면 벌써 본전이야.": "First round! Awkward is fine, haha. Do just one thing today and you've already broken even.", "벌써 둘째 주! 지난주에 한 거, 작아도 전부 칩으로 쌓여 있어. 내가 다 세어 봤지.": "Week two already! Everything from last week is stacked up as chips, even the small stuff. I counted.", "피곤하면 쉬어! 쉬는 것도 작전이야. 대신 물은 꼭 마셔, 충성!": "Tired? Rest! Resting is a strategy. Just drink water — salute!", "하기 싫은 날엔 제일 작은 판만 하자. 책상에 앉기! 그것도 한 판 이긴 거야.": "On days you don't feel like it, play the smallest round. Sit at the desk! That's a round won.", "슬슬 패가 좋아지는데? 나는 다 보고 있었어. 하하!": "Your hand's getting good! I've been watching the whole time. Haha!", "지금까지 꽃 도장 몇 개 찍었는지 세어 봐. 생각보다 잭팟일걸?": "Count your flower stamps so far. Bet it's a jackpot!", "잘 안 된 판도 있었지. 괜찮아! 판은 또 벌어져. 오늘부터 다시 가자.": "Some rounds went bad. That's fine! There's always another round. Let's go again from today.", "밥은 먹었어? 치킨이면 더 좋고. 잠도 자고! 그게 제일 먼저야.": "Did you eat? Chicken's even better. And sleep! Those come first.", "오늘 기분 도장 찍었어? 어떤 판이었는지 나도 궁금해, 하하.": "Stamped your mood today? I wanna know how the round went, haha.", "여기까지 온 거, 완전 대박이야. 네가 얼마나 했는지 내가 알지.": "Getting this far is HUGE. I know how much you did.", "거의 다 왔어! 마지막 판은 천천히 해도 돼. 옆에서 응원할게.": "Almost there! Take the last round slow. I'll be cheering right here.", "마지막 주다! 끝나면 같이 처음부터 넘겨 보자. 같이 달려 줘서 고마워, 하하!": "Last week! When it's done, let's flip back through it together. Thanks for running with me, haha!", "같이 달려 보자!": "Let's run it together!", "하하! 잘했어!": "Haha! Nice one!", "잭팟 터졌다!": "JACKPOT!", "대박! 진짜로!": "HUGE! For real!", "하나 끝! 꽃 줄게!": "One down! Have a flower!", "이번 판은 네 승리야!": "This round's yours!", "충성! 멋있다!": "Salute! So cool!", "도장 꾹! 하하": "Stamp! Haha", "그거 어려운 거였잖아? 완전 대박!": "That was a tough one, right? Totally huge!", "하하! 왔어? 오늘 판 벌여 보자!": "Haha! You're here? Let's deal today's round!", "나 뛰어왔어! 심심했거든.": "I ran over! I was bored.", "오늘 단 하나만 하자. 딱 한 판!": "Just one thing today. One round!", "물 마셨어? 치킨은?": "Drank water? Chicken?", "어흥! 나 여기 있다!": "ROAR! I'm right here!", "힘들면 꽃 도장 하나만 찍어도 돼. 그것도 이긴 거야!": "If it's hard, one flower stamp is enough. That's a win too!", "하하!": "Haha!", "어흥!": "ROAR!", "대박": "Jackpot", "한 판 콜?": "One round — call?", "오늘은 딱 한 판만!": "Just one round today!", "천천히 해, 판은 안 도망가": "Take it easy, the table's not going anywhere", "옆에서 응원 중! 하하": "Cheering you on! Haha", "작은 판부터 하자": "Start with a small round", "오늘도 왔네! 하하": "You came again! Haha", "끝나면 꽃 도장 쾅!": "Flower stamp when you're done!", "쉬는 것도 작전이야": "Resting is a strategy", "오늘 단 하나, 끝! 오늘은 이겼다, 하하!": "Today's one thing, done! Today's a win, haha!", "끝! 같이 해서 신났어, 하하!": "Done! That was fun together, haha!", "이번 주에 할 거, 여기 적어! 하하": "Write this week's plans here! Haha", "이 날, 꽃 도장 쾅! 하하": "Flower stamp for this day! Haha", "기간 정했다! 같이 달리자!": "Length set! Let's run!", "일주일 다 채움, 덩어리 호랑이 도장": "Full week — loaf tiger stamp", "일주일 다 채웠어! 덩어리 호랑이 도장 꾹.": "Full week! Loaf tiger stamp.", "한 달 다 채웠어! 호랑이 도장 쾅.": "Full month! Horangi stamp.", "— 호랑이": "— Horangi", "<em>찌글니히</em>와<br>알찬 생활": "Busy Days<br>with <em>Scribble Nihi</em>", "<em>호랑이</em>와<br>알찬 생활": "Busy Days<br>with <em>Horangi</em>"};
+const MON=['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONF=['','January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD={'일':'Sun','월':'Mon','화':'Tue','수':'Wed','목':'Thu','금':'Fri','토':'Sat'};
+const T=s=>{const t=TR(s);return t==null?s:t};
+const ENR=[
+ [/^(\d+)주 \((.+)\)$/,(m,n,r)=>`Week ${n} (${r})`],
+ [/^(\d{4})\. (\d+)\. (\d+)\. (.)요일 · 맑음$/,(m,y,mo,d,w)=>`${WD[w]}, ${MON[mo]} ${d}, ${y} · sunny`],
+ [/^(\d+)월 (\d+)일 \((.)\)$/,(m,mo,d,w)=>`${MON[mo]} ${d} (${WD[w]})`],
+ [/^(\d+)주차$/,(m,n)=>`Week ${n}`],[/^(\d+)주$/,(m,n)=>`Wk ${n}`],
+ [/^(\d+)주차 · (.+) ~ (.+)$/,(m,n,a,b)=>`Week ${n} · ${a} ~ ${b}`],
+ [/^(\d+)주차 (.+)부터 (.+)까지, (\d+)퍼센트$/,(m,n,a,b,p)=>`Week ${n}, ${a} to ${b}, ${p}%`],
+ [/^(\d+)주차 쪽지\. 너한테\.$/,(m,n)=>`Week ${n} note. For you.`],
+ [/^(\d+)월$/,(m,mo)=>MONF[mo]],
+ [/^(\d+)월 다 채움, (찌글니히|호랑이) 도장$/,(m,mo,k)=>`Full month — ${k==='호랑이'?'Horangi':'Scribble Nihi'} stamp`],
+ [/^(\d+)월 (\d+)일((?:, .+)?)$/,(m,mo,d,r)=>`${MON[mo]} ${d}`+r.replace(', 꽃 도장',', flower stamp').replace(/, 기분 (.+)$/,(x,v)=>', mood '+T(v))],
+ [/^(\d{4})년 (\d+)월 (\d+)일 다 이뤘어$/,(m,y,mo,d)=>`Achieved ${MON[mo]} ${d}, ${y}`],
+ [/^(\d+)개$/,(m,n)=>n],
+ [/^(.+) ~ (.+), (\d+)주\. (.+)$/,(m,a,b,n,r)=>`${a} ~ ${b}, ${n} weeks. ${T(r)}`],
+ [/^(.+), 다 이뤘어! 진짜 대단해\. 찌글니히 도장 쾅\.$/,(m,g)=>`${g} — achieved! Truly amazing. Scribble Nihi stamp.`],
+ [/^(.+), 다 해냈다! 완전 잭팟, 하하!$/,(m,g)=>`${g} — done! Total jackpot, haha!`],
+ [/^(.+) 단계 더하기$/,(m,g)=>`Add a step to ${g}`],[/^(.+) 지우기$/,(m,g)=>`Delete ${g}`]];
+function TR(k){if(EN[k]!=null)return EN[k];for(const[r,f]of ENR){const m=k.match(r);if(m)return f(...m)}return null}
+const HAN=/[\u3131-\uD79D]/,INL=new Set(['B','I','S','EM','STRONG','BR','U','MARK']);
+const ISEN=()=>document.documentElement.lang==='en';
+const leafK=e=>{if(!HAN.test(e.textContent))return false;for(const c of e.querySelectorAll('*'))if(!INL.has(c.tagName))return false;return true};
+const TTL=document.title;
+function LANG(){const en=ISEN();
+  for(const e of document.body.querySelectorAll('*')){if(!e.isConnected||e.closest('svg,script,style'))continue;
+    for(const a of ['aria-label','placeholder','alt','title']){if(!e.hasAttribute(a))continue;const v=e.getAttribute(a),K='ko'+a.replace('-','');
+      if(en){if(HAN.test(v)){const t=TR(v.trim());if(t!=null){e.dataset[K]=v;e.setAttribute(a,t)}}}else if(e.dataset[K]!=null){if(!HAN.test(v))e.setAttribute(a,e.dataset[K]);delete e.dataset[K]}}
+    if(e.tagName==='INPUT'&&e.type!=='date'){if(en){if(HAN.test(e.value)&&document.activeElement!==e){const t=EN[e.value.trim()];if(t!=null){e._kov=e.value;e.value=t;e._env=t}}}else if(e._kov!=null){if(e.value===e._env)e.value=e._kov;e._kov=null}continue}
+    if(e.tagName==='TEXTAREA')continue;
+    if(e._ko!=null||leafK(e)){if(e.parentElement&&e.parentElement._lf)continue;
+      if(en){const h=e.innerHTML.trim(),t=HAN.test(h)?(e.tagName==='OPTION'&&/^\d+주$/.test(h)?h.replace('주',' weeks'):TR(h)):null;if(t!=null){e._ko=e.innerHTML;e.innerHTML=t;e._en=e.innerHTML;e._lf=1;continue}}
+      else if(e._ko!=null){if(e.innerHTML===e._en)e.innerHTML=e._ko;e._ko=null;e._lf=0;continue}}
+    for(const n of e.childNodes){if(n.nodeType!==3)continue;
+      if(en){const t0=n.data.trim();if(HAN.test(t0)){const t=TR(t0);if(t!=null){n._ko=n.data;n.data=n.data.replace(t0,t)}}}else if(n._ko!=null){n.data=n._ko;n._ko=null}}}
+  document.title=en?T(TTL):TTL}
+let busy=false,q=0;const mo=new MutationObserver(()=>{if(busy||!ISEN()||q)return;q=requestAnimationFrame(()=>{q=0;run()})});
+const run=()=>{busy=true;LANG();mo.takeRecords();busy=false};
+mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder']});
+const K='plan-lang';
+const set=l=>{document.documentElement.lang=l;run();document.querySelectorAll('[data-lg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lg===l));try{localStorage.setItem(K,l)}catch(e){}};
+document.querySelectorAll('[data-lg]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.lg)));
+let l='ko';try{l=localStorage.getItem(K)||((navigator.language||'').slice(0,2)==='en'?'en':'ko')}catch(e){}if(l==='en')set('en')})();
 </script>
 </body>
 </html>
