@@ -500,17 +500,7 @@ dialog .nav .btn{padding:4px 12px;font-size:19px}dialog .nav span{font-size:19px
       </article>
 
       <article class="room" data-room="font">
-        <div class="h2"><h2 class="wob" data-ht="쾨니히 글씨">내 글씨</h2><span data-ht="쾨니히가 직접 만든 손글씨 글꼴 두 개. 꽤 멋지지?">직접 만든 손글씨 글꼴 두 개</span> <button class="btn s abtn" type="button" id="abtn" aria-expanded="false" aria-controls="award"><span class="alb">글꼴 소개 보기</span></button></div>
-        <div class="award slip w" id="award" hidden>
-          <a class="apost" href="img/psyche-poster.webp" target="_blank" rel="noopener" aria-label="포스터 크게 보기"><img src="img/psyche-poster-s.webp" alt="PROJECT: PSYCHE-TYPE 포스터" loading="lazy"></a>
-          <div>
-            <p class="atag"><span>우수상</span>제18회 디지털인문예술전공 프로젝트 전시회 (2026)</p>
-            <h3>PROJECT: PSYCHE-TYPE</h3>
-            <p>학과 전시회에 개인 자율 프로젝트로 낸 글꼴이에요. 쾨니히의 필적과 속마음을 살펴서, 서로 다른 두 얼굴을 흘림체와 또박체로 나눠 만들었어요.</p>
-            <p class="alinks">글꼴 사이트 <a href="https://ixoxiartison.wixsite.com/koenig-typeface-kr" target="_blank" rel="noopener">한국어</a> · <a href="https://ixoxiartison.wixsite.com/koenig-typeface" target="_blank" rel="noopener">English</a> <span class="small">(컴퓨터 화면에 맞춰져 있어요)</span></p>
-            <p class="small">포스터를 누르면 크게 볼 수 있어요.</p>
-          </div>
-        </div>
+        <div class="h2"><h2 class="wob" data-ht="쾨니히 글씨">내 글씨</h2><span data-ht="쾨니히가 직접 만든 손글씨 글꼴 두 개. 꽤 멋지지?">직접 만든 손글씨 글꼴 두 개</span> <a class="btn s abtn" id="abtn" href="https://ixoxiartison.wixsite.com/koenig-typeface-kr" data-en="https://ixoxiartison.wixsite.com/koenig-typeface" target="_blank" rel="noopener" style="text-decoration:none"><span class="alb">글꼴 소개 보기</span></a></div>
         <p class="small">영문·독일어(ä ö ü ß) 전용이라 한글은 기본 글꼴로 보여.</p>
         <div class="ft2" style="margin-top:14px">
           <div class="slip w spm"><h3>또박체 <span>KonigDruckschrift</span></h3><div class="out" id="o1" style="font-family:KonigDruck,cursive"></div></div>
@@ -765,9 +755,8 @@ function LANG(){const en=ISEN();
   document.querySelectorAll('.theme [data-lg]').forEach(b=>b.addEventListener('click',()=>set(b.dataset.lg)));
   window.addEventListener('load',()=>{let l='ko';try{l=localStorage.getItem(K)||(navigator.language||'').slice(0,2)}catch(e){}if(l==='en')set('en')})})();
 
-/* 글꼴 소개(우수상) 펼치기 */
-(()=>{const b=document.getElementById('abtn'),c=document.getElementById('award');if(!b||!c)return;const l=b.querySelector('.alb');
-b.addEventListener('click',()=>{const o=c.hidden;c.hidden=!o;b.setAttribute('aria-expanded',o);const ko=o?'글꼴 소개 접기':'글꼴 소개 보기';l._ko=null;l.textContent=ko;if(document.documentElement.lang==='en')LANG()})})();
+/* 글꼴 소개: 영어면 영어 사이트로 */
+(()=>{const a=document.getElementById('abtn');if(!a)return;const ko=a.getAttribute('href');a.addEventListener('click',()=>{a.href=ISEN()?a.dataset.en:ko})})();
 /* 쾨니히·호랑이 글·받을 파일 바꾸기 (R 안에서만) */
 function TXT(R,t){const H=t==='horangi';
     R.querySelectorAll('[data-ht]').forEach(e=>{if(e.dataset.kt==null)e.dataset.kt=e.textContent;e.textContent=H?e.dataset.ht:e.dataset.kt});
